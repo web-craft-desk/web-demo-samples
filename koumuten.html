@@ -645,6 +645,34 @@ input,select,textarea{font:inherit;color:inherit}
   body{background:#fff}
   .section{padding:22px 0}
 }
+
+html {line-break:strict;overflow-wrap:break-word;scroll-padding-block:88px}
+h1,h2,h3,p,li,dd {word-break:auto-phrase}
+h1,h2 {text-wrap:balance}
+.keep {display:inline-block;white-space:nowrap}
+.demo-note br {display:none}
+@media(max-width:768px){.demo-note br{display:block}.demo-note{font-size:11px!important}.demo-note a{display:inline-flex;align-items:center;min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root {--gutter:clamp(20px,5vw,56px);--w-max:1160px;--section-space:clamp(80px,9vw,128px)}
+.section {padding-block:var(--section-space)}
+.hero__inner>* {min-width:0}
+.hero h1 {font-size:clamp(34px,4vw,60px);line-height:1.42;letter-spacing:.025em}
+.hero__lead,.lead {max-width:36em;line-height:1.9}
+.hero__visual {width:min(100%,420px);justify-self:center}
+.hero__visual img,.staff__photo img,.stylist__art img,.owner__art img {width:100%;height:100%;object-fit:cover}
+.section-head {margin-bottom:clamp(32px,4vw,64px)}
+.btn,.filters button {min-height:44px;box-shadow:none}
+.price-row__price,.menu-row__price,.price-table,.stats {font-variant-numeric:tabular-nums}
+.reveal {transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal:nth-child(3n+2){transition-delay:60ms}.reveal:nth-child(3n){transition-delay:120ms}
+@media(min-width:1025px){.hero__inner{grid-template-columns:7fr 5fr}}
+@media(max-width:768px){:root{--section-space:64px}.hero h1{font-size:clamp(21px,6.6vw,42px)}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.hero__visual{max-width:360px}.hero__lead{font-size:15px}}
+@media print{.reveal{opacity:1!important;transform:none!important}.section{padding-block:20px}}
+
+:root{--wood:#9a5c2a;--ink-mute:#596969}.hero h1{letter-spacing:-.01em}.ba,.work,.filters button,.reason,.btn{border-radius:2px;box-shadow:none}.work__art{background-size:18px 18px}.work__spec,.price-table .yen{font-variant-numeric:tabular-nums}.price-table .yen{text-align:right}.price-table tbody tr:hover{background:var(--wood-soft)}.reason{border:0;border-top:1px solid var(--line-dark);background:transparent}.stats strong{font-size:40px}
+
+.mobile-bar.is-redundant {visibility:hidden;pointer-events:none}
 </style>
 
 <script type="application/ld+json">
@@ -704,7 +732,7 @@ input,select,textarea{font:inherit;color:inherit}
 </script>
 </head>
 <body>
-<div style="background:#1b1e1a;color:#f2efe6;font-size:12px;line-height:1.7;text-align:center;padding:7px 14px;letter-spacing:.02em">本ページはWeb制作のサンプルです（店名・住所・料金・実績はすべて架空）。<a href="./index.html" style="color:#f0cf8e;text-decoration:underline">他のサンプルを見る</a></div>
+<div class="demo-note" style="background:#1b1e1a;color:#f2efe6;font-size:12px;line-height:1.7;text-align:center;padding:7px 14px;letter-spacing:.02em">本ページはWeb制作のサンプルです<br>（店名・住所・料金・実績は<span class="keep">すべて架空）。</span><a href="./index.html" style="color:#f0cf8e;text-decoration:underline">他のサンプルを見る</a></div>
 <a class="skip-link" href="#main">本文へスキップ</a>
 
 <!-- ===================== ヘッダー ===================== -->
@@ -820,7 +848,8 @@ input,select,textarea{font:inherit;color:inherit}
         </ul>
       </div>
 
-      <div class="hero__visual reveal">
+      <!-- PHOTO SLOT: メインビジュアル。4:5 / object-fit:cover -->
+        <div class="hero__visual reveal">
         <div class="ba">
           <span class="ba__now">BEFORE / AFTER</span>
           <!-- PHOTO差し替え位置：左右のSVGを施工前・施工後の写真に差し替えると、そのまま事例カードになります -->
@@ -1983,6 +2012,21 @@ input,select,textarea{font:inherit;color:inherit}
       done.classList.add('is-visible');
       done.scrollIntoView({ behavior:'smooth', block:'center' });
       form.querySelector('button[type="submit"]').textContent = '送信しました';
+    });
+  }
+  // Keep inline actions unobstructed whenever they enter the viewport.
+  var bar = document.querySelector('.mobile-bar');
+  if (bar && 'IntersectionObserver' in window) {
+    var visibleActions = new Set();
+    var barObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) visibleActions.add(entry.target);
+        else visibleActions.delete(entry.target);
+      });
+      bar.classList.toggle('is-redundant', visibleActions.size > 0);
+    });
+    document.querySelectorAll('.hero__actions, form button[type="submit"]').forEach(function(action) {
+      barObserver.observe(action);
     });
   }
 })();

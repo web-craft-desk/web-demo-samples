@@ -649,6 +649,42 @@ input,select,textarea{font:inherit;color:inherit}
   body{background:#fff}
   .section{padding:24px 0}
 }
+
+html {line-break:strict;overflow-wrap:break-word;scroll-padding-block:88px}
+h1,h2,h3,p,li,dd {word-break:auto-phrase}
+h1,h2 {text-wrap:balance}
+.keep {display:inline-block;white-space:nowrap}
+.demo-note br {display:none}
+@media(max-width:768px){.demo-note br{display:block}.demo-note{font-size:11px!important}.demo-note a{display:inline-flex;align-items:center;min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root {--gutter:clamp(20px,5vw,56px);--w-max:1160px;--section-space:clamp(80px,9vw,128px)}
+.section {padding-block:var(--section-space)}
+.hero__inner>* {min-width:0}
+.hero h1 {font-size:clamp(34px,4vw,60px);line-height:1.42;letter-spacing:.025em}
+.hero__lead,.lead {max-width:36em;line-height:1.9}
+.hero__visual {width:min(100%,420px);justify-self:center}
+.hero__visual img,.staff__photo img,.stylist__art img,.owner__art img {width:100%;height:100%;object-fit:cover}
+.section-head {margin-bottom:clamp(32px,4vw,64px)}
+.btn,.filters button {min-height:44px;box-shadow:none}
+.price-row__price,.menu-row__price,.price-table,.stats {font-variant-numeric:tabular-nums}
+.reveal {transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal:nth-child(3n+2){transition-delay:60ms}.reveal:nth-child(3n){transition-delay:120ms}
+@media(min-width:1025px){.hero__inner{grid-template-columns:7fr 5fr}}
+@media(max-width:768px){:root{--section-space:64px}.hero h1{font-size:clamp(21px,6.6vw,42px)}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.hero__visual{max-width:360px}.hero__lead{font-size:15px}}
+@media print{.reveal{opacity:1!important;transform:none!important}.section{padding-block:20px}}
+
+:root{--paper:#f7f2ea;--ink:#1f1c1a;--ink-mute:#6d655c}.hero h1,.concept__quote{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400}.frame{padding:12px;border:1px solid var(--line);border-radius:2px;box-shadow:none}.frame__art{aspect-ratio:4/5;background:radial-gradient(at 25% 20%,#fffaf2,transparent 75%),linear-gradient(145deg,#eee7d8,#d9bcaa)}.menu-row{border-bottom:1px dotted var(--line)}.ticker__track{animation:none}.style-card__art{aspect-ratio:3/4}.style-card,.voice,.stylist{border-radius:2px;box-shadow:none}@media(min-width:900px){.voices{grid-template-columns:1.5fr 1fr 1fr}}
+
+@media(max-width:768px){
+  .booking{grid-template-columns:minmax(0,1fr)}
+  .booking > *, .contact-card > *, .gallery > *{min-width:0}
+  .booking select,.booking input,.booking textarea{max-width:100%;min-width:0}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .style-card{display:flex;flex-direction:column}.style-card__body{padding:12px;min-width:0}
+  .contact-card{padding-inline:16px}
+}
+.mobile-bar.is-redundant {visibility:hidden;pointer-events:none}
 </style>
 
 <script type="application/ld+json">
@@ -697,7 +733,7 @@ input,select,textarea{font:inherit;color:inherit}
 </script>
 </head>
 <body>
-<div style="background:#1b1e1a;color:#f2efe6;font-size:12px;line-height:1.7;text-align:center;padding:7px 14px;letter-spacing:.02em">本ページはWeb制作のサンプルです（店名・住所・料金・実績はすべて架空）。<a href="./index.html" style="color:#f0cf8e;text-decoration:underline">他のサンプルを見る</a></div>
+<div class="demo-note" style="background:#1b1e1a;color:#f2efe6;font-size:12px;line-height:1.7;text-align:center;padding:7px 14px;letter-spacing:.02em">本ページはWeb制作のサンプルです<br>（店名・住所・料金・実績は<span class="keep">すべて架空）。</span><a href="./index.html" style="color:#f0cf8e;text-decoration:underline">他のサンプルを見る</a></div>
 <a class="skip-link" href="#main">本文へスキップ</a>
 
 <!-- ===================== ヘッダー ===================== -->
@@ -811,78 +847,11 @@ input,select,textarea{font:inherit;color:inherit}
         </ul>
       </div>
 
-      <div class="hero__visual reveal">
+      <!-- PHOTO SLOT: メインビジュアル。4:5 / object-fit:cover -->
+        <div class="hero__visual reveal">
         <div class="frame">
           <!-- PHOTO差し替え位置：ここのSVGを<img src="style.jpg" alt="..." class="frame__art">に置き換えると写真サロンらしくなります -->
-          <svg class="frame__art" viewBox="0 0 460 560" role="img" aria-label="風になびく髪のラインを描いたイラスト">
-            <defs>
-              <linearGradient id="kazeBg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f6ecdf"/>
-                <stop offset="52%" stop-color="#ecdfcd"/>
-                <stop offset="100%" stop-color="#dfd1bd"/>
-              </linearGradient>
-              <linearGradient id="kazeHair" x1="0.2" y1="0" x2="0.8" y2="1">
-                <stop offset="0%" stop-color="#3b3229"/>
-                <stop offset="46%" stop-color="#5d4a37"/>
-                <stop offset="100%" stop-color="#8a6a4c"/>
-              </linearGradient>
-              <linearGradient id="kazeSkin" x1="0" y1="0" x2="0.6" y2="1">
-                <stop offset="0%" stop-color="#f3dcc8"/>
-                <stop offset="100%" stop-color="#e3c3a8"/>
-              </linearGradient>
-              <linearGradient id="kazeLight" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity=".72"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-
-            <rect width="460" height="560" fill="url(#kazeBg)"/>
-            <!-- 背景の帯 -->
-            <g opacity=".45">
-              <rect x="0" y="0" width="460" height="6" fill="#f8f3ec"/>
-              <rect x="384" y="0" width="1" height="560" fill="#cbbca6"/>
-              <rect x="76" y="0" width="1" height="560" fill="#cbbca6"/>
-            </g>
-            <circle cx="230" cy="238" r="168" fill="#f7efe3" opacity=".55"/>
-            <circle cx="230" cy="238" r="138" fill="none" stroke="#c9b69c" stroke-width=".8" opacity=".7"/>
-
-            <!-- 肩 -->
-            <path d="M64 560c6-74 66-118 166-118s160 44 166 118Z" fill="#efe4d4"/>
-            <path d="M96 560c8-56 56-92 134-92s126 36 134 92Z" fill="#e6d8c4" opacity=".8"/>
-
-            <!-- 顔 -->
-            <path d="M230 156c46 0 76 34 76 88 0 62-32 106-76 106s-76-44-76-106c0-54 30-88 76-88Z" fill="url(#kazeSkin)"/>
-            <!-- 髪（後ろ） -->
-            <path d="M230 108c-84 0-122 56-122 132 0 40 6 78 2 118-3 30-16 54-30 74h300c-14-20-27-44-30-74-4-40 2-78 2-118 0-76-38-132-122-132Z" fill="url(#kazeHair)"/>
-            <!-- 顔まわり -->
-            <path d="M230 122c-52 0-84 38-84 92 0 26 6 46 12 60 4 10-6 16-16 24-10 8-8 20 6 20 20 0 34-16 38-34 6-24 4-52 4-76 0-38 18-58 40-58s40 20 40 58c0 24-2 52 4 76 4 18 18 34 38 34 14 0 16-12 6-20-10-8-20-14-16-24 6-14 12-34 12-60 0-54-32-92-84-92Z" fill="url(#kazeHair)" opacity=".96"/>
-            <!-- 髪の流れ -->
-            <g fill="none" stroke="#a98a68" stroke-linecap="round" opacity=".55">
-              <path d="M150 196c-14 42-12 96-6 138" stroke-width="1.2"/>
-              <path d="M166 178c-10 56-6 118 2 158" stroke-width=".9"/>
-              <path d="M310 196c14 42 12 96 6 138" stroke-width="1.2"/>
-              <path d="M294 178c10 56 6 118-2 158" stroke-width=".9"/>
-            </g>
-            <g fill="none" stroke="#d9bd9a" stroke-linecap="round" opacity=".5">
-              <path d="M198 150c-22 30-26 76-22 118" stroke-width="1"/>
-              <path d="M262 150c22 30 26 76 22 118" stroke-width="1"/>
-            </g>
-            <!-- 光 -->
-            <path d="M230 108c-84 0-122 56-122 132 0 26 2 52 3 76 24-40 44-92 46-140 30-14 116-14 146 0 2 48 22 100 46 140 1-24 3-50 3-76 0-76-38-132-122-132Z" fill="url(#kazeLight)" opacity=".45"/>
-
-            <!-- 風の線 -->
-            <g fill="none" stroke="#b8946b" stroke-linecap="round" opacity=".55">
-              <path d="M32 168c34-16 62-14 88 2" stroke-width="1.3"/>
-              <path d="M28 186c40-6 62 2 78 14" stroke-width="1"/>
-              <path d="M348 132c30-10 62-6 84 10" stroke-width="1.3"/>
-              <path d="M360 150c26-2 50 4 68 16" stroke-width="1"/>
-            </g>
-            <g fill="#a96a4f" opacity=".5">
-              <circle cx="86" cy="240" r="3"/>
-              <circle cx="372" cy="216" r="2.4"/>
-              <circle cx="396" cy="286" r="1.8"/>
-            </g>
-          </svg>
+          <svg class="frame__art" viewBox="0 0 400 500" aria-hidden="true"><path d="M-20 420 C120 395 332 295 264 129 S98 85 127 202 S325 366 436 235" fill="none" stroke="#926e59" stroke-width="1"/></svg>
           <p class="frame__caption">DAITA, SETAGAYA — 2 SEATS ONLY</p>
         </div>
 
@@ -1825,6 +1794,21 @@ input,select,textarea{font:inherit;color:inherit}
     var t = new Date();
     var iso = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
     dateInput.min = iso;
+  }
+  // Keep inline actions unobstructed whenever they enter the viewport.
+  var bar = document.querySelector('.mobile-bar');
+  if (bar && 'IntersectionObserver' in window) {
+    var visibleActions = new Set();
+    var barObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) visibleActions.add(entry.target);
+        else visibleActions.delete(entry.target);
+      });
+      bar.classList.toggle('is-redundant', visibleActions.size > 0);
+    });
+    document.querySelectorAll('.hero__actions, form button[type="submit"]').forEach(function(action) {
+      barObserver.observe(action);
+    });
   }
 })();
 </script>

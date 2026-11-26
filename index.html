@@ -43,11 +43,23 @@
   footer a{color:var(--ink)}
   ul.spec{margin:8px 0 0;padding-left:1.2em;font-size:12.5px}
   @media print{body{background:#fff}a.card{box-shadow:none}}
+
+html {line-break:strict;overflow-wrap:break-word;scroll-padding-block:88px}
+h1,h2,h3,p,li,dd {word-break:auto-phrase}
+h1,h2 {text-wrap:balance}
+.keep {display:inline-block;white-space:nowrap}
+.demo-note br {display:none}
+@media(max-width:768px){.demo-note br{display:block}.demo-note{font-size:11px!important}.demo-note a{display:inline-flex;align-items:center;min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.wrap{max-width:1160px;padding-inline:clamp(20px,5vw,56px)}header{padding-block:clamp(48px,8vw,112px)}h1,.card h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}h1{font-size:clamp(30px,4vw,54px)}.grid{grid-template-columns:1fr;gap:32px}.lead{max-width:36em}.card h2{font-size:clamp(24px,3vw,40px)}a.card{border-radius:2px;padding:0;overflow:hidden}.details{padding:32px;align-self:center}.details ul{padding-left:1.2em;font-size:13px}.preview{background:var(--tint);padding:10%;display:grid;align-content:center;min-height:200px}.window{display:block;background:#fffcf5;border:1px solid var(--tone);padding:8px 12px 20px;color:var(--tone);transition:transform .2s}.window small{display:block;border-bottom:1px solid;padding-bottom:6px;font:10px monospace}.window b{display:block;font:italic clamp(22px,3vw,46px) Georgia,serif;padding-block:20px}.window i{display:block;height:38px;border-block:1px solid;background:repeating-linear-gradient(90deg,transparent 0 30%,var(--tint) 30% 33%)}a.card:hover .window{transform:scale(1.05)}.note{border-radius:0;background:transparent;border-top:1px solid var(--line);padding:32px 0}.intent p{font-size:14px}.open{display:block}.tag,.eyebrow{color:#775a2e}@media(min-width:769px){a.card{display:grid;grid-template-columns:1.1fr 1fr;min-height:350px}}
+
+@media print{a.card{break-inside:avoid;display:grid;grid-template-columns:1fr 1fr;min-height:0}.preview{min-height:0}.details{padding:16px}.note{break-inside:avoid}header,footer{padding-block:16px}}
 </style>
 </head>
 <body>
-<div style="background:#1b1e1a;color:#f2efe6;font-size:12px;line-height:1.7;text-align:center;padding:7px 14px;letter-spacing:.02em">
-  本サイトはWeb制作のサンプルです（店名・住所・料金・実績はすべて架空）。
+<div class="demo-note" style="background:#1b1e1a;color:#f2efe6;font-size:12px;line-height:1.7;text-align:center;padding:7px 14px;letter-spacing:.02em">
+  本サイトはWeb制作のサンプルです<br>（店名・住所・料金・実績は<span class="keep">すべて架空）。</span>
 </div>
 
 <header>
@@ -64,24 +76,24 @@
 <main>
   <div class="wrap">
     <div class="grid">
-      <a class="card" href="./seitai.html">
+      <a class="card" href="./seitai.html"><div class="preview" aria-hidden="true" style="--tint:#dce7dc;--tone:#365447"><span class="window"><small>● ● ●　　/ seitai</small><b>Body & Balance</b><i></i></span></div><div class="details">
         <p class="tag">整体院・鍼灸</p>
         <h2>しろた整体スタジオ</h2>
         <p>「どこに行っても良くならない」に応える整体院。初回の訴求、症状別の説明、完全予約制の安心感を1ページにまとめた構成。</p>
-        <span class="open">サンプルを見る</span>
-      </a>
-      <a class="card" href="./beauty.html">
+        <ul><li>初回コース</li><li>症状別の説明</li><li>予約の流れ</li></ul><span class="open">サンプルを見る</span>
+      </div></a>
+      <a class="card" href="./beauty.html"><div class="preview" aria-hidden="true" style="--tint:#eadad1;--tone:#855e50"><span class="window"><small>● ● ●　　/ beauty</small><b>Atelier Kaze</b><i></i></span></div><div class="details">
         <p class="tag">美容室・サロン</p>
         <h2>Atelier Kaze Hair</h2>
         <p>1日6名・1席貸切のプライベートサロン。余白のある誌面のような見せ方で、メニュー・スタイリスト・Web予約の3経路につなげます。</p>
-        <span class="open">サンプルを見る</span>
-      </a>
-      <a class="card" href="./koumuten.html">
+        <ul><li>スタイル一覧</li><li>貸切サロン</li><li>Web予約</li></ul><span class="open">サンプルを見る</span>
+      </div></a>
+      <a class="card" href="./koumuten.html"><div class="preview" aria-hidden="true" style="--tint:#dce2dd;--tone:#29433e"><span class="window"><small>● ● ●　　/ koumuten</small><b>森田住建</b><i></i></span></div><div class="details">
         <p class="tag">工務店・リフォーム</p>
         <h2>森田住建リフォーム</h2>
         <p>施工事例を条件で絞り込める作り。写真を送るだけで概算見積もりが届く、打ち合わせ不要の導線が入っています。</p>
-        <span class="open">サンプルを見る</span>
-      </a>
+        <ul><li>施工事例</li><li>工期と費用</li><li>概算見積もり</li></ul><span class="open">サンプルを見る</span>
+      </div></a>
     </div>
 
     <div class="note">
@@ -94,7 +106,7 @@
       </ul>
     </div>
   </div>
-</main>
+<section class="wrap intent"><h2>制作の意図</h2><p>整体院では、初めての方が施術内容と料金を確認してから予約できる順序に。</p><p>美容室では、気に入った髪型から予約へ進める誌面構成に。</p><p>工務店では、似た施工事例の金額と工期を見ながら相談できる構成に。</p></section></main>
 
 <footer>
   <div class="wrap">
