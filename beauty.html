@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Kaze Hair｜下北沢・代田の大人のためのプライベート美容室｜カット・カラー・髪質改善</title>
+<meta name="description" content="下北沢・新代田のプライベート美容室「Atelier Kaze Hair」。1日6名までの完全予約制、1席貸切の落ち着いた空間で、骨格と髪質から似合うを一緒に見つけます。カット5,500円、カット＋カラー9,900円。24時間Web予約・LINE相談受付中。">
+<meta name="theme-color" content="#f8f3ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23211e1b'/%3E%3Cpath d='M8 15c6-4 12-4 18 0M8 21c6-4 12-4 18 0M8 27c6-4 12-4 18 0' fill='none' stroke='%23f8f3ec' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atelier Kaze Hair｜下北沢・代田のプライベート美容室">
+<meta property="og:description" content="1日6名まで。1席貸切。骨格と髪質から、似合うを一緒に見つける美容室。カット5,500円／24時間Web予約。">
+<meta property="og:locale" content="ja_JP">
+<!--
+  =========================================================
+   DEMO SITE / 制作サンプル（架空の店舗です）
+   ・HTML/CSS/JS すべて1ファイル完結（外部CDNなし・画像なし）
+   ・ビジュアルは CSSグラデーションとインラインSVGのみで構成
+   ・実案件では、各所の「PHOTO」コメント位置に写真を差し替えると完成度が上がります
+  =========================================================
+-->
+<style>
+/* =========================================================
+   0. 設計トークン
+   ========================================================= */
+:root{
+  --paper:#f8f3ec;
+  --paper-2:#fffcf7;
+  --ink:#211e1b;
+  --ink-soft:#565049;
+  --ink-mute:#8a8177;
+  --line:#e6dcd0;
+  --line-soft:#efe8de;
+  --clay:#a96a4f;
+  --clay-deep:#8b4f37;
+  --clay-soft:#f3e2d8;
+  --sage:#6d7f6c;
+  --sage-soft:#e7ede3;
+  --sand:#efe3d3;
+  --white:#ffffff;
+
+  --font-serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Times New Roman",serif;
+  --font-sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Meiryo",system-ui,-apple-system,sans-serif;
+
+  --r-sm:8px;
+  --r-md:14px;
+  --r-lg:22px;
+  --r-full:999px;
+
+  --shadow-s:0 2px 8px rgba(33,30,27,.05);
+  --shadow-m:0 12px 32px rgba(33,30,27,.08);
+  --shadow-l:0 28px 64px rgba(33,30,27,.14);
+
+  --w-max:1140px;
+  --gutter:clamp(20px,5vw,56px);
+  --sp-section:clamp(68px,9vw,126px);
+}
+
+/* =========================================================
+   1. リセット & ベース
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.9;
+  letter-spacing:.02em;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p,dl,dd,figure,blockquote{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:4px}
+::selection{background:var(--clay-soft);color:var(--clay-deep)}
+
+.skip-link{
+  position:absolute;left:8px;top:-64px;z-index:200;
+  padding:10px 18px;background:var(--ink);color:var(--paper);border-radius:var(--r-sm);
+  transition:top .2s;
+}
+.skip-link:focus{top:8px}
+
+.section{padding:var(--sp-section) 0;position:relative;scroll-margin-top:84px}
+.section--tight{padding:clamp(46px,6vw,74px) 0}
+.container{width:min(100% - var(--gutter)*2,var(--w-max));margin-inline:auto}
+.section--paper2{background:var(--paper-2)}
+.section--ink{background:var(--ink);color:var(--paper)}
+.section--sand{background:linear-gradient(180deg,var(--paper) 0%,var(--sand) 100%)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--clay);font-weight:600;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+.section--ink .eyebrow{color:#cfa78e}
+
+.h2{
+  font-family:var(--font-serif);
+  font-size:clamp(26px,4.3vw,42px);
+  line-height:1.5;
+  font-weight:500;
+  letter-spacing:.03em;
+  margin-top:16px;
+}
+.h2 small{display:block;font-family:var(--font-sans);font-size:12.5px;letter-spacing:.1em;color:var(--ink-mute);font-weight:400;margin-top:14px;line-height:1.9}
+.section--ink .h2 small{color:#a9a299}
+
+.lead{margin-top:20px;color:var(--ink-soft);max-width:60ch;font-size:14.5px;line-height:2}
+.section--ink .lead{color:#c9c3ba}
+
+.section-head{max-width:720px}
+.section-head--center{margin-inline:auto;text-align:center}
+.section-head--center .eyebrow::before{display:none}
+.section-head--center .eyebrow{justify-content:center}
+
+.sp-br{display:none}
+@media (max-width:600px){.sp-br{display:inline}}
+
+/* =========================================================
+   2. ボタン
+   ========================================================= */
+.btn{
+  --btn-bg:var(--ink);
+  --btn-fg:var(--paper);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 30px;
+  border-radius:var(--r-full);
+  background:var(--btn-bg);color:var(--btn-fg);
+  font-weight:600;font-size:14px;letter-spacing:.08em;
+  box-shadow:0 10px 22px rgba(33,30,27,.16);
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease;
+  white-space:nowrap;
+}
+.btn svg{flex:0 0 auto}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(33,30,27,.22);background:var(--clay);color:#fff}
+.btn:active{transform:translateY(0)}
+.btn--clay{--btn-bg:var(--clay);--btn-fg:#fff;box-shadow:0 10px 22px rgba(139,79,55,.26)}
+.btn--clay:hover{--btn-bg:var(--clay-deep)}
+.btn--ghost{--btn-bg:transparent;--btn-fg:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn--ghost:hover{background:var(--white);border-color:var(--ink);color:var(--ink);box-shadow:var(--shadow-s)}
+.btn--light{--btn-bg:var(--paper);--btn-fg:var(--ink);box-shadow:0 10px 22px rgba(0,0,0,.2)}
+.btn--light:hover{background:var(--clay-soft);color:var(--clay-deep)}
+.btn--block{width:100%}
+.btn-note{display:block;font-size:11.5px;color:var(--ink-mute);margin-top:12px;letter-spacing:.04em;line-height:1.7}
+.section--ink .btn-note{color:#9d968c}
+
+/* =========================================================
+   3. ヘッダー
+   ========================================================= */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(248,243,236,.9);
+  backdrop-filter:saturate(1.1) blur(14px);
+  -webkit-backdrop-filter:saturate(1.1) blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,box-shadow .3s,background .3s;
+}
+.site-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 8px 26px rgba(33,30,27,.05)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand__mark{width:42px;height:42px;flex:0 0 auto}
+.brand__text{display:flex;flex-direction:column;line-height:1.2}
+.brand__name{font-family:var(--font-serif);font-size:17px;letter-spacing:.12em;font-weight:500}
+.brand__sub{font-size:9px;letter-spacing:.3em;color:var(--ink-mute);text-transform:uppercase;margin-top:3px}
+
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{position:relative;font-size:12.5px;letter-spacing:.12em;color:var(--ink-soft);padding:6px 0;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--clay);transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+
+.header-cta{display:flex;align-items:center;gap:16px}
+.header-tel{display:flex;flex-direction:column;line-height:1.3;text-align:right}
+.header-tel span{font-size:9px;letter-spacing:.18em;color:var(--ink-mute)}
+.header-tel strong{font-family:var(--font-serif);font-size:17px;letter-spacing:.06em}
+.header-tel:hover strong{color:var(--clay)}
+.header-cta .btn{padding:12px 22px;font-size:12.5px;letter-spacing:.1em}
+
+.nav-toggle{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:var(--white);box-shadow:var(--shadow-s)}
+.nav-toggle span{position:relative;display:block;width:19px;height:1.4px;background:var(--ink);transition:background .2s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:19px;height:1.4px;background:var(--ink);transition:transform .3s,top .3s}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+.mobile-nav{display:none;position:fixed;inset:78px 0 0 0;z-index:99;background:var(--paper);padding:28px var(--gutter) 40px;overflow-y:auto}
+.mobile-nav.is-open{display:block;animation:fadeUp .35s ease both}
+.mobile-nav ul{display:grid;gap:0;margin-bottom:26px}
+.mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:17px 2px;border-bottom:1px solid var(--line);font-family:var(--font-serif);font-size:16px;letter-spacing:.08em}
+.mobile-nav a span{font-family:var(--font-sans);font-size:9.5px;color:var(--ink-mute);letter-spacing:.2em;text-transform:uppercase}
+.mobile-nav .btn{margin-bottom:10px}
+
+/* =========================================================
+   4. ヒーロー
+   ========================================================= */
+.hero{
+  position:relative;overflow:hidden;scroll-margin-top:84px;
+  padding:clamp(40px,6vw,80px) 0 clamp(44px,6vw,76px);
+  background:
+    radial-gradient(820px 520px at 84% 4%, #f6ece0 0%, rgba(246,236,224,0) 64%),
+    radial-gradient(620px 480px at 2% 96%, #eef2ea 0%, rgba(238,242,234,0) 62%),
+    var(--paper);
+}
+.hero__inner{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,4vw,64px);align-items:center}
+.hero__eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px}
+.tag{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 15px;border-radius:var(--r-full);
+  background:rgba(255,255,255,.72);border:1px solid var(--line);
+  font-size:10.5px;letter-spacing:.14em;color:var(--ink-soft);
+}
+.tag svg{width:12px;height:12px}
+.tag--fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.hero h1{
+  font-family:var(--font-serif);font-weight:500;
+  font-size:clamp(34px,6.4vw,66px);
+  line-height:1.34;letter-spacing:.02em;
+}
+.hero h1 .mark{
+  display:inline-block;white-space:nowrap;
+  background-image:linear-gradient(90deg,rgba(169,106,79,.24),rgba(169,106,79,.07));
+  background-repeat:no-repeat;
+  background-size:100% .3em;
+  background-position:0 90%;
+}
+.hero__sub{
+  margin-top:22px;font-family:var(--font-serif);font-size:clamp(15px,2vw,18px);
+  letter-spacing:.14em;color:var(--clay-deep);
+}
+.hero__lead{margin-top:18px;color:var(--ink-soft);font-size:14.5px;max-width:40em;line-height:2}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero__trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.hero__trust li{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);letter-spacing:.06em}
+.hero__trust svg{width:15px;height:15px;color:var(--clay);flex:0 0 auto}
+
+.hero__visual{position:relative}
+.frame{
+  position:relative;border-radius:280px 280px var(--r-lg) var(--r-lg);
+  overflow:hidden;background:linear-gradient(160deg,#f0e4d6 0%,#e8ddcf 45%,#dfd4c4 100%);
+  box-shadow:var(--shadow-l);
+  border:1px solid rgba(255,255,255,.7);
+}
+.frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 42%);
+}
+.frame__art{width:100%;height:auto;display:block}
+.frame__caption{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:56px 26px 22px;
+  background:linear-gradient(0deg,rgba(33,30,27,.62),rgba(33,30,27,0));
+  color:#fff;font-family:var(--font-serif);font-size:12.5px;letter-spacing:.16em;
+}
+.float-card{
+  position:absolute;z-index:3;
+  display:flex;align-items:center;gap:12px;
+  padding:14px 18px;border-radius:var(--r-full);
+  background:rgba(255,253,249,.94);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow-m);backdrop-filter:blur(8px);
+}
+.float-card__dot{width:8px;height:8px;border-radius:50%;background:var(--sage);flex:0 0 auto;box-shadow:0 0 0 4px rgba(109,127,108,.16)}
+.float-card b{display:block;font-size:13px;letter-spacing:.04em;line-height:1.4}
+.float-card small{display:block;font-size:10px;color:var(--ink-mute);letter-spacing:.1em}
+.float-card--a{left:-4%;top:16%}
+.float-card--b{right:-6%;bottom:14%}
+
+.ticker{
+  margin-top:clamp(34px,5vw,56px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow:hidden;padding:14px 0;background:rgba(255,255,255,.35);
+}
+.ticker__track{display:flex;width:max-content;animation:ticker 34s linear infinite}
+.ticker__track span{
+  display:inline-flex;align-items:center;gap:22px;padding-right:22px;
+  font-family:var(--font-serif);font-size:12.5px;letter-spacing:.32em;color:var(--ink-mute);
+}
+.ticker__track span::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--clay);opacity:.5}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* =========================================================
+   5. コンセプト
+   ========================================================= */
+.concept{display:grid;grid-template-columns:.42fr .58fr;gap:clamp(28px,5vw,72px);align-items:start}
+.concept__side{position:sticky;top:110px}
+.concept__num{
+  font-family:var(--font-serif);font-size:clamp(64px,9vw,110px);line-height:.9;
+  color:var(--clay);opacity:.16;letter-spacing:.02em;
+}
+.concept__label{
+  margin-top:18px;writing-mode:vertical-rl;text-orientation:mixed;
+  font-family:var(--font-serif);font-size:13px;letter-spacing:.36em;color:var(--ink-mute);
+  height:200px;
+}
+.concept__quote{
+  font-family:var(--font-serif);font-size:clamp(22px,3.2vw,32px);line-height:1.8;letter-spacing:.04em;
+  padding-bottom:26px;border-bottom:1px solid var(--line);
+}
+.concept__quote em{font-style:normal;color:var(--clay-deep)}
+.concept__body{margin-top:26px;display:grid;gap:18px;color:var(--ink-soft);font-size:14.5px;line-height:2.05}
+.concept__body strong{color:var(--ink);font-weight:600}
+.points{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.points li{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.points__no{font-family:var(--font-serif);font-size:12px;letter-spacing:.18em;color:var(--clay);padding-top:4px}
+.points h3{font-family:var(--font-serif);font-size:16.5px;letter-spacing:.05em;margin-bottom:6px}
+.points p{font-size:13px;color:var(--ink-soft);line-height:1.9}
+
+/* =========================================================
+   6. メニュー・料金
+   ========================================================= */
+.menu-wrap{display:grid;grid-template-columns:1.22fr .78fr;gap:clamp(24px,4vw,54px);align-items:start;margin-top:52px}
+.menu-cols{display:grid;gap:34px}
+.menu-col__title{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.menu-col__title span{font-family:var(--font-serif);font-size:11px;letter-spacing:.3em;color:var(--clay);text-transform:uppercase}
+.menu-col__title b{font-family:var(--font-serif);font-size:19px;font-weight:500;letter-spacing:.1em}
+.menu-list{display:grid}
+.menu-row{
+  display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:baseline;
+  padding:16px 2px;border-bottom:1px solid var(--line-soft);
+  transition:background .25s,padding .25s;
+}
+.menu-row:hover{background:rgba(255,255,255,.7);padding-inline:10px}
+.menu-row__name{font-size:14.5px;letter-spacing:.03em}
+.menu-row__name small{display:block;font-size:11.5px;color:var(--ink-mute);letter-spacing:.02em;margin-top:3px;line-height:1.6}
+.menu-row__price{font-family:var(--font-serif);font-size:17px;letter-spacing:.02em;text-align:right;white-space:nowrap}
+.menu-row__price em{font-style:normal;font-size:10.5px;color:var(--ink-mute);margin-left:2px}
+.menu-row__tag{grid-column:1/-1;justify-self:start;margin-top:6px;font-size:9.5px;letter-spacing:.12em;padding:2px 9px;border-radius:var(--r-full);background:var(--clay-soft);color:var(--clay-deep)}
+
+.set-card{
+  position:relative;overflow:hidden;
+  padding:clamp(26px,3.4vw,38px);border-radius:var(--r-lg);
+  background:linear-gradient(165deg,#2b2723 0%,#3a332c 100%);
+  color:#f4efe7;box-shadow:var(--shadow-l);
+}
+.set-card::before{
+  content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+  right:-120px;top:-140px;
+  background:radial-gradient(circle,rgba(169,106,79,.45),transparent 66%);
+}
+.set-card__badge{display:inline-block;font-size:9.5px;letter-spacing:.22em;padding:5px 12px;border-radius:var(--r-full);background:rgba(169,106,79,.22);border:1px solid rgba(212,164,138,.4);color:#eccdb8;margin-bottom:18px}
+.set-card h3{font-family:var(--font-serif);font-size:22px;letter-spacing:.06em;font-weight:500;line-height:1.6}
+.set-card__amount{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}
+.set-card__amount b{font-family:var(--font-serif);font-size:42px;line-height:1.1;letter-spacing:.01em}
+.set-card__amount span{font-size:11.5px;color:#bdb4a8}
+.set-card__time{font-size:11.5px;color:#a9a096;letter-spacing:.06em}
+.set-card ul{margin:22px 0 26px;display:grid;gap:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+.set-card li{display:flex;gap:10px;font-size:12.5px;line-height:1.7;color:#e2dbd1}
+.set-card li svg{flex:0 0 auto;margin-top:5px;color:#d4a48a}
+.set-card .btn-note{color:#a9a096;text-align:center}
+.menu-notes{margin-top:30px;font-size:11.5px;color:var(--ink-mute);line-height:2}
+.menu-notes li{padding-left:1.1em;text-indent:-1.1em}
+
+/* =========================================================
+   7. スタイルギャラリー
+   ========================================================= */
+.gallery-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.gallery-note{max-width:26em;font-size:12px;color:#a9a299;line-height:1.9}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px);margin-top:46px}
+.style-card{
+  position:relative;display:flex;flex-direction:column;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-md);overflow:hidden;
+  transition:transform .35s ease,border-color .35s ease,background .35s ease;
+}
+.style-card:hover{transform:translateY(-6px);border-color:rgba(212,164,138,.5);background:rgba(255,255,255,.08)}
+.style-card__art{position:relative;aspect-ratio:1/1.12;overflow:hidden}
+.style-card__art svg{width:100%;height:100%}
+.style-card__art::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(33,30,27,.45),rgba(33,30,27,0) 46%);
+}
+.style-card__no{position:absolute;left:14px;top:12px;z-index:2;font-family:var(--font-serif);font-size:10.5px;letter-spacing:.2em;color:rgba(255,255,255,.85)}
+.style-card__body{position:relative;z-index:2;padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.style-card__cat{font-size:9.5px;letter-spacing:.22em;color:#d4a48a;text-transform:uppercase}
+.style-card__name{font-family:var(--font-serif);font-size:17px;letter-spacing:.05em;line-height:1.6}
+.style-card__desc{font-size:11.5px;color:#b3aca2;line-height:1.85;margin-top:2px}
+.style-card__meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:10.5px;color:#948d83;letter-spacing:.06em}
+.style-card__cta{
+  margin-top:14px;display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.14em;color:#f0e7dd;
+  border-bottom:1px solid rgba(240,231,221,.35);padding-bottom:4px;align-self:flex-start;
+  transition:gap .25s,border-color .25s,color .25s;
+}
+.style-card:hover .style-card__cta{gap:13px;border-color:#d4a48a;color:#eccdb8}
+
+/* =========================================================
+   8. スタイリスト
+   ========================================================= */
+.stylists{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px);margin-top:50px}
+.stylist{
+  display:grid;grid-template-columns:150px 1fr;gap:24px;
+  padding:26px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-s);transition:transform .3s,box-shadow .3s;
+}
+.stylist:hover{transform:translateY(-4px);box-shadow:var(--shadow-m)}
+.stylist__art{
+  aspect-ratio:3/3.8;border-radius:120px 120px var(--r-sm) var(--r-sm);overflow:hidden;
+  background:linear-gradient(160deg,#efe2d3,#e2d5c4);
+}
+.stylist__art svg{width:100%;height:100%}
+.stylist__role{font-size:9.5px;letter-spacing:.24em;color:var(--clay);text-transform:uppercase;margin-bottom:8px}
+.stylist__name{font-family:var(--font-serif);font-size:21px;letter-spacing:.08em;font-weight:500;line-height:1.4}
+.stylist__name small{display:block;font-family:var(--font-sans);font-size:10px;letter-spacing:.18em;color:var(--ink-mute);margin-top:4px}
+.stylist__body{font-size:12.5px;color:var(--ink-soft);line-height:1.95;margin-top:12px}
+.stylist__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.stylist__tags span{font-size:10px;letter-spacing:.06em;padding:4px 10px;border-radius:var(--r-full);background:var(--sage-soft);color:#4e604d}
+.stylist__fee{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-mute);letter-spacing:.04em}
+.stylist__fee b{color:var(--ink);font-weight:600}
+
+/* =========================================================
+   9. ご予約の流れ
+   ========================================================= */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,22px);margin-top:50px;counter-reset:flow}
+.flow li{position:relative;padding:30px 22px 26px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-md)}
+.flow li::before{
+  counter-increment:flow;content:counter(flow,decimal-leading-zero);
+  display:block;font-family:var(--font-serif);font-size:11px;letter-spacing:.24em;color:var(--clay);margin-bottom:14px;
+}
+.flow li::after{
+  content:"";position:absolute;right:-11px;top:50%;width:10px;height:1px;background:var(--line);
+}
+.flow li:last-child::after{display:none}
+.flow h3{font-family:var(--font-serif);font-size:15.5px;letter-spacing:.05em;margin-bottom:8px;line-height:1.6}
+.flow p{font-size:11.5px;color:var(--ink-soft);line-height:1.9}
+.flow__async{display:flex;align-items:center;gap:10px;margin-top:30px;padding:16px 20px;border-radius:var(--r-md);background:var(--sage-soft);font-size:12px;color:#42533f;line-height:1.8}
+.flow__async svg{flex:0 0 auto;color:var(--sage)}
+
+/* =========================================================
+   10. お客様の声
+   ========================================================= */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px);margin-top:48px}
+.voice{
+  position:relative;display:flex;flex-direction:column;gap:16px;
+  padding:30px 28px 26px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-s);
+}
+.voice::before{
+  content:"”";position:absolute;right:22px;top:6px;
+  font-family:var(--font-serif);font-size:64px;line-height:1;color:var(--clay);opacity:.14;
+}
+.stars{display:flex;gap:2px;color:var(--clay)}
+.stars svg{width:12px;height:12px}
+.voice p{font-size:12.5px;color:var(--ink-soft);line-height:2;flex:1}
+.voice__who{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-mute);letter-spacing:.04em}
+.voice__who b{color:var(--ink);font-weight:600;font-size:12.5px}
+
+/* =========================================================
+   11. FAQ
+   ========================================================= */
+.faq{max-width:820px;margin-top:44px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:22px 40px 22px 0;position:relative;cursor:pointer;list-style:none;
+  font-size:14px;letter-spacing:.02em;line-height:1.75;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q.";font-family:var(--font-serif);font-size:12.5px;color:var(--clay);flex:0 0 auto;padding-top:2px}
+.faq summary::after{
+  content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;
+  border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  transform:translateY(-70%) rotate(45deg);transition:transform .3s;
+}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.faq details[open] summary{color:var(--clay-deep)}
+.faq__a{display:flex;gap:16px;padding:0 40px 24px 0;font-size:13px;color:var(--ink-soft);line-height:2}
+.faq__a::before{content:"A.";font-family:var(--font-serif);font-size:12.5px;color:var(--ink-mute);flex:0 0 auto}
+
+/* =========================================================
+   12. アクセス
+   ========================================================= */
+.access{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,4vw,56px);align-items:start;margin-top:48px}
+.info-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.info-table th,.info-table td{padding:15px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.info-table th{width:6.4em;font-weight:500;color:var(--ink-mute);letter-spacing:.1em;font-size:11.5px}
+.info-table td{color:var(--ink-soft);line-height:1.85}
+.routes{display:grid;gap:12px;margin-top:24px}
+.route{display:flex;gap:12px;align-items:flex-start;font-size:12.5px;color:var(--ink-soft);line-height:1.8}
+.route svg{flex:0 0 auto;margin-top:3px;color:var(--clay)}
+.route b{color:var(--ink);font-weight:600}
+
+.map-card{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-m);background:#f0ece2}
+.map-card__canvas{position:relative;aspect-ratio:5/4;background:linear-gradient(112deg,#f2eee4 0%,#f6f2e9 44%,#eee9dd 100%)}
+.map-card__canvas::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,transparent 44%,#fffdf9 44%,#fffdf9 45.2%,transparent 45.2%),
+    linear-gradient(0deg,transparent 36%,#fffdf9 36%,#fffdf9 37%,transparent 37%),
+    linear-gradient(90deg,transparent 16%,#f7f4ec 16%,#f7f4ec 16.9%,transparent 16.9%),
+    linear-gradient(0deg,transparent 72%,#f7f4ec 72%,#f7f4ec 72.9%,transparent 72.9%);
+}
+.map-card__canvas::after{
+  content:"";position:absolute;inset:9% 9%;
+  background:
+    linear-gradient(#e9e2d3 0 0) 0 0/30% 28% no-repeat,
+    linear-gradient(#e6dfd0 0 0) 100% 0/20% 33% no-repeat,
+    linear-gradient(#ece5d7 0 0) 0 100%/33% 24% no-repeat,
+    linear-gradient(#e4ddce 0 0) 100% 100%/25% 22% no-repeat;
+  border-radius:8px;opacity:.9;
+}
+.map-pin{position:absolute;left:52%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+.map-pin__dot{width:42px;height:42px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ink);display:grid;place-items:center;box-shadow:0 10px 22px rgba(33,30,27,.3)}
+.map-pin__dot svg{transform:rotate(45deg);color:var(--paper)}
+.map-pin__label{padding:6px 13px;border-radius:var(--r-full);background:var(--white);font-size:11px;letter-spacing:.05em;box-shadow:var(--shadow-s);white-space:nowrap}
+.map-card__foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--white);border-top:1px solid var(--line)}
+.map-card__foot p{font-size:11px;color:var(--ink-mute)}
+.map-card__foot .btn{padding:11px 20px;font-size:12px}
+
+/* =========================================================
+   13. 予約フォーム
+   ========================================================= */
+.booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,4vw,56px);align-items:start}
+.booking__card{background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,3.6vw,42px);box-shadow:var(--shadow-m)}
+.booking__card-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.booking__card-head h3{font-family:var(--font-serif);font-size:18px;letter-spacing:.08em;font-weight:500}
+.booking__card-head span{font-size:10px;letter-spacing:.2em;color:var(--ink-mute)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field--full{grid-column:1/-1}
+.field label{font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);display:flex;align-items:center;gap:7px}
+.req{font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border-radius:4px;background:var(--clay-soft);color:var(--clay-deep)}
+.opt{font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border-radius:4px;background:#eef0e8;color:#6b7466}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:#fffdfa;color:var(--ink);font-size:14.5px;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a8177' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.field textarea{min-height:112px;resize:vertical;line-height:1.75}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--clay);background-color:#fff;box-shadow:0 0 0 3px rgba(169,106,79,.13)}
+.form-consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:11.5px;color:var(--ink-mute);line-height:1.8}
+.form-consent input{width:auto;margin-top:4px;flex:0 0 auto;accent-color:var(--clay)}
+.form-submit{grid-column:1/-1;margin-top:6px}
+.form-done{display:none;margin-top:18px;padding:18px 20px;border-radius:var(--r-sm);background:var(--sage-soft);border-left:3px solid var(--sage);font-size:12.5px;color:#3c4c3a;line-height:1.9}
+.form-done.is-visible{display:block;animation:fadeUp .4s ease both}
+
+.booking__aside{display:grid;gap:14px}
+.contact-card{display:flex;gap:14px;align-items:center;padding:20px 22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-md);transition:transform .25s,background .25s,border-color .25s}
+.contact-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.11);border-color:rgba(212,164,138,.45)}
+.contact-card__icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.1);color:#eccdb8}
+.contact-card small{display:block;font-size:10px;letter-spacing:.16em;color:#a9a096;margin-bottom:3px}
+.contact-card strong{display:block;font-family:var(--font-serif);font-size:16px;letter-spacing:.05em;color:#f4efe7;font-weight:500}
+.contact-card em{display:block;font-style:normal;font-size:10.5px;color:#a9a096;margin-top:3px;letter-spacing:.04em}
+.note-box{padding:20px 22px;border-radius:var(--r-md);background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);font-size:11.5px;color:#bdb4a8;line-height:1.95}
+.note-box strong{color:#f4efe7;display:block;margin-bottom:6px;font-family:var(--font-serif);font-size:13px;letter-spacing:.06em;font-weight:500}
+
+/* =========================================================
+   14. フッター
+   ========================================================= */
+.site-footer{background:var(--ink);color:#b3aca2;padding:clamp(52px,6vw,80px) 0 0}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer-brand .brand__name{color:#f4efe7;font-size:19px}
+.footer-brand .brand__sub{color:#8a8177}
+.footer-brand p{font-size:12px;line-height:2;margin-top:18px;color:#9d968c;max-width:32em}
+.footer-col h4{font-size:10px;letter-spacing:.24em;color:#cfa78e;margin-bottom:16px;font-weight:500;text-transform:uppercase}
+.footer-col li + li{margin-top:9px}
+.footer-col a{font-size:12.5px;color:#b3aca2;transition:color .2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:22px 0 28px;font-size:10.5px;letter-spacing:.1em;color:#7d766d}
+.footer-bottom a{color:#7d766d}
+.footer-bottom a:hover{color:#fff}
+
+.mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:98;background:rgba(255,252,247,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:9px}
+.mobile-bar .btn{flex:1;padding:14px 8px;font-size:13px}
+.mobile-bar .btn--ghost{flex:0 0 104px}
+
+/* =========================================================
+   15. アニメーション
+   ========================================================= */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* =========================================================
+   16. レスポンシブ
+   ========================================================= */
+@media (max-width:1100px){
+  .nav,.header-tel{display:none}
+  .nav-toggle{display:flex}
+  .header-cta .btn{display:none}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .stylists{grid-template-columns:1fr}
+}
+@media (max-width:960px){
+  .hero__inner{grid-template-columns:1fr;gap:40px}
+  .hero__visual{max-width:440px}
+  .float-card--a{left:0}
+  .float-card--b{right:0}
+  .concept{grid-template-columns:1fr;gap:28px}
+  .concept__side{position:static;display:flex;align-items:center;gap:20px}
+  .concept__label{writing-mode:horizontal-tb;height:auto;margin-top:0}
+  .menu-wrap{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow li::after{display:none}
+  .voices{grid-template-columns:1fr}
+  .access{grid-template-columns:1fr}
+  .booking{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .mobile-bar{display:flex}
+  body{padding-bottom:74px}
+  .section{padding:calc(var(--sp-section)*.78) 0}
+}
+@media (max-width:600px){
+  .header-inner{height:66px}
+  .mobile-nav{inset:66px 0 0 0}
+  .brand__mark{width:36px;height:36px}
+  .brand__sub{display:none}
+  .hero{padding-top:30px}
+  .hero h1{font-size:clamp(30px,8.6vw,42px)}
+  .hero__actions .btn{width:100%}
+  .hero__trust{gap:8px 18px}
+  .gallery{grid-template-columns:1fr;gap:16px}
+  .style-card{display:grid;grid-template-columns:120px 1fr}
+  .style-card__art{aspect-ratio:1/1.14}
+  .style-card__body{padding:16px 16px 18px}
+  .style-card__desc{display:none}
+  .stylist{grid-template-columns:1fr;gap:16px}
+  .stylist__art{max-width:180px}
+  .flow{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .voice{padding:26px 22px 22px}
+  .map-card__foot{flex-direction:column;align-items:stretch}
+  .map-card__foot .btn{justify-content:center}
+  .footer-top{grid-template-columns:1fr}
+  .set-card__amount b{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+  .ticker__track{animation:none}
+}
+@media print{
+  .site-header,.mobile-bar,.mobile-nav,.ticker{display:none !important}
+  body{background:#fff}
+  .section{padding:24px 0}
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"HairSalon",
+  "name":"Atelier Kaze Hair",
+  "alternateName":"アトリエ カゼ ヘア",
+  "description":"下北沢・新代田のプライベート美容室。1日6名までの完全予約制、1席貸切。骨格と髪質から似合うスタイルを一緒に見つけます。",
+  "url":"https://example.com/",
+  "telephone":"03-0000-0000",
+  "email":"hello@atelier-kaze.example",
+  "image":"https://example.com/ogp.jpg",
+  "priceRange":"¥3,300 - ¥13,200",
+  "currenciesAccepted":"JPY",
+  "paymentAccepted":"現金, クレジットカード, 各種QRコード決済",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"代田5-32-8 風見ビル 2F",
+    "addressLocality":"世田谷区",
+    "addressRegion":"東京都",
+    "postalCode":"155-0033",
+    "addressCountry":"JP"
+  },
+  "geo":{"@type":"GeoCoordinates","latitude":35.6586,"longitude":139.6658},
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"20:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","PublicHoliday"],"opens":"10:00","closes":"19:00"}
+  ],
+  "makesOffer":[
+    {"@type":"Offer","name":"カット","price":"5500","priceCurrency":"JPY"},
+    {"@type":"Offer","name":"カット＋カラー","price":"9900","priceCurrency":"JPY"},
+    {"@type":"Offer","name":"カット＋カラー＋トリートメント","price":"12100","priceCurrency":"JPY"},
+    {"@type":"Offer","name":"髪質改善トリートメント","price":"7700","priceCurrency":"JPY"}
+  ],
+  "employee":[
+    {"@type":"Person","name":"風間 玲奈","jobTitle":"オーナースタイリスト"},
+    {"@type":"Person","name":"佐伯 悠","jobTitle":"スタイリスト"}
+  ],
+  "potentialAction":{
+    "@type":"ReserveAction",
+    "target":{"@type":"EntryPoint","urlTemplate":"https://example.com/#booking","inLanguage":"ja","actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]},
+    "result":{"@type":"Reservation","name":"Web予約"}
+  }
+}
+</script>
+</head>
+<body>
+<div style="background:#1b1e1a;color:#f2efe6;font-size:12px;line-height:1.7;text-align:center;padding:7px 14px;letter-spacing:.02em">本ページはWeb制作のサンプルです（店名・住所・料金・実績はすべて架空）。<a href="./index.html" style="color:#f0cf8e;text-decoration:underline">他のサンプルを見る</a></div>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<!-- ===================== ヘッダー ===================== -->
+<header class="site-header" id="js-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Atelier Kaze Hair トップへ">
+      <svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="21" fill="none" stroke="#211e1b" stroke-width=".9"/>
+        <path d="M9 16c7-5 13-5 20 0M9 22c7-5 13-5 20 0M9 28c7-5 13-5 20 0" fill="none" stroke="#211e1b" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M29 16c4 0 6 2 6 4" fill="none" stroke="#a96a4f" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Atelier Kaze Hair</span>
+        <span class="brand__sub">Shimokitazawa / Daita</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="#concept">コンセプト</a>
+      <a href="#menu">メニュー・料金</a>
+      <a href="#style">スタイル</a>
+      <a href="#stylist">スタイリスト</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#access">アクセス</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="header-tel" href="tel:0300000000">
+        <span>11:00–20:00 / 火曜定休</span>
+        <strong>03-0000-0000</strong>
+      </a>
+      <a class="btn" href="#booking">
+        Web予約
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="nav-toggle" id="js-nav-toggle" aria-expanded="false" aria-controls="js-mobile-nav" aria-label="メニューを開く"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- モバイルナビ -->
+<div class="mobile-nav" id="js-mobile-nav">
+  <ul>
+    <li><a href="#concept">コンセプト <span>Concept</span></a></li>
+    <li><a href="#menu">メニュー・料金 <span>Menu</span></a></li>
+    <li><a href="#style">スタイル <span>Style</span></a></li>
+    <li><a href="#stylist">スタイリスト <span>Stylist</span></a></li>
+    <li><a href="#voice">お客様の声 <span>Voice</span></a></li>
+    <li><a href="#faq">よくある質問 <span>FAQ</span></a></li>
+    <li><a href="#access">アクセス <span>Access</span></a></li>
+  </ul>
+  <a class="btn btn--block" href="#booking">24時間 Web予約</a>
+  <a class="btn btn--ghost btn--block" href="tel:0300000000">電話で予約 03-0000-0000</a>
+</div>
+
+<main id="main">
+<!-- ===================== ヒーロー ===================== -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <div class="hero__eyebrow">
+          <span class="tag tag--fill">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+            新代田駅 徒歩4分 / 下北沢 徒歩11分
+          </span>
+          <span class="tag">1日6名・1席貸切</span>
+        </div>
+
+        <h1>
+          風のように、<br>
+          <span class="mark">軽やかな髪へ。</span>
+        </h1>
+        <p class="hero__sub">ATELIER KAZE HAIR — A PRIVATE HAIR SALON</p>
+
+        <p class="hero__lead">
+          「切りたいけど、うまく伝えられない」「量を減らしたいだけなのに、毎回同じ仕上がりになる」。
+          そんな方は、いらしてください。骨格と髪のクセを見て、朝の手入れまで考えたスタイルを、
+          鏡の前で一緒に決めていきます。
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--clay" href="#booking">
+            24時間 Web予約
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#booking">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            LINEで相談する
+          </a>
+        </div>
+        <span class="btn-note">はじめてのセット（カット＋カラー＋トリートメント）¥12,100 ／ 当日予約は空きがあれば可</span>
+
+        <ul class="hero__trust">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 5.6a3.1 3.1 0 0 1 0 5M19 20c0-2.4-.9-4.2-2.4-5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            1席貸切
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            無料カウンセリング
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18l-5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            指名料0円（佐伯）
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            土日も営業
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal">
+        <div class="frame">
+          <!-- PHOTO差し替え位置：ここのSVGを<img src="style.jpg" alt="..." class="frame__art">に置き換えると写真サロンらしくなります -->
+          <svg class="frame__art" viewBox="0 0 460 560" role="img" aria-label="風になびく髪のラインを描いたイラスト">
+            <defs>
+              <linearGradient id="kazeBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6ecdf"/>
+                <stop offset="52%" stop-color="#ecdfcd"/>
+                <stop offset="100%" stop-color="#dfd1bd"/>
+              </linearGradient>
+              <linearGradient id="kazeHair" x1="0.2" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#3b3229"/>
+                <stop offset="46%" stop-color="#5d4a37"/>
+                <stop offset="100%" stop-color="#8a6a4c"/>
+              </linearGradient>
+              <linearGradient id="kazeSkin" x1="0" y1="0" x2="0.6" y2="1">
+                <stop offset="0%" stop-color="#f3dcc8"/>
+                <stop offset="100%" stop-color="#e3c3a8"/>
+              </linearGradient>
+              <linearGradient id="kazeLight" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".72"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="460" height="560" fill="url(#kazeBg)"/>
+            <!-- 背景の帯 -->
+            <g opacity=".45">
+              <rect x="0" y="0" width="460" height="6" fill="#f8f3ec"/>
+              <rect x="384" y="0" width="1" height="560" fill="#cbbca6"/>
+              <rect x="76" y="0" width="1" height="560" fill="#cbbca6"/>
+            </g>
+            <circle cx="230" cy="238" r="168" fill="#f7efe3" opacity=".55"/>
+            <circle cx="230" cy="238" r="138" fill="none" stroke="#c9b69c" stroke-width=".8" opacity=".7"/>
+
+            <!-- 肩 -->
+            <path d="M64 560c6-74 66-118 166-118s160 44 166 118Z" fill="#efe4d4"/>
+            <path d="M96 560c8-56 56-92 134-92s126 36 134 92Z" fill="#e6d8c4" opacity=".8"/>
+
+            <!-- 顔 -->
+            <path d="M230 156c46 0 76 34 76 88 0 62-32 106-76 106s-76-44-76-106c0-54 30-88 76-88Z" fill="url(#kazeSkin)"/>
+            <!-- 髪（後ろ） -->
+            <path d="M230 108c-84 0-122 56-122 132 0 40 6 78 2 118-3 30-16 54-30 74h300c-14-20-27-44-30-74-4-40 2-78 2-118 0-76-38-132-122-132Z" fill="url(#kazeHair)"/>
+            <!-- 顔まわり -->
+            <path d="M230 122c-52 0-84 38-84 92 0 26 6 46 12 60 4 10-6 16-16 24-10 8-8 20 6 20 20 0 34-16 38-34 6-24 4-52 4-76 0-38 18-58 40-58s40 20 40 58c0 24-2 52 4 76 4 18 18 34 38 34 14 0 16-12 6-20-10-8-20-14-16-24 6-14 12-34 12-60 0-54-32-92-84-92Z" fill="url(#kazeHair)" opacity=".96"/>
+            <!-- 髪の流れ -->
+            <g fill="none" stroke="#a98a68" stroke-linecap="round" opacity=".55">
+              <path d="M150 196c-14 42-12 96-6 138" stroke-width="1.2"/>
+              <path d="M166 178c-10 56-6 118 2 158" stroke-width=".9"/>
+              <path d="M310 196c14 42 12 96 6 138" stroke-width="1.2"/>
+              <path d="M294 178c10 56 6 118-2 158" stroke-width=".9"/>
+            </g>
+            <g fill="none" stroke="#d9bd9a" stroke-linecap="round" opacity=".5">
+              <path d="M198 150c-22 30-26 76-22 118" stroke-width="1"/>
+              <path d="M262 150c22 30 26 76 22 118" stroke-width="1"/>
+            </g>
+            <!-- 光 -->
+            <path d="M230 108c-84 0-122 56-122 132 0 26 2 52 3 76 24-40 44-92 46-140 30-14 116-14 146 0 2 48 22 100 46 140 1-24 3-50 3-76 0-76-38-132-122-132Z" fill="url(#kazeLight)" opacity=".45"/>
+
+            <!-- 風の線 -->
+            <g fill="none" stroke="#b8946b" stroke-linecap="round" opacity=".55">
+              <path d="M32 168c34-16 62-14 88 2" stroke-width="1.3"/>
+              <path d="M28 186c40-6 62 2 78 14" stroke-width="1"/>
+              <path d="M348 132c30-10 62-6 84 10" stroke-width="1.3"/>
+              <path d="M360 150c26-2 50 4 68 16" stroke-width="1"/>
+            </g>
+            <g fill="#a96a4f" opacity=".5">
+              <circle cx="86" cy="240" r="3"/>
+              <circle cx="372" cy="216" r="2.4"/>
+              <circle cx="396" cy="286" r="1.8"/>
+            </g>
+          </svg>
+          <p class="frame__caption">DAITA, SETAGAYA — 2 SEATS ONLY</p>
+        </div>
+
+        <div class="float-card float-card--a">
+          <span class="float-card__dot"></span>
+          <div><b>1日 6名まで</b><small>ゆったり90分〜</small></div>
+        </div>
+        <div class="float-card float-card--b">
+          <div><b>初回 ¥12,100</b><small>カット＋カラー＋TR</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>CUT</span><span>COLOR</span><span>TREATMENT</span><span>HEAD SPA</span><span>BONE STRUCTURE</span><span>HAIR QUALITY</span><span>CUT</span><span>COLOR</span><span>TREATMENT</span><span>HEAD SPA</span><span>BONE STRUCTURE</span><span>HAIR QUALITY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== コンセプト ===================== -->
+<section class="section" id="concept">
+  <div class="container">
+    <div class="concept">
+      <div class="concept__side reveal">
+        <span class="concept__num">01</span>
+        <span class="concept__label">CONCEPT — 髪は、暮らしの余白。</span>
+      </div>
+
+      <div class="reveal">
+        <span class="eyebrow">Concept</span>
+        <p class="concept__quote">
+          きれいな髪は、<br>
+          <em>頑張って整えるもの</em>ではなく、<br>
+          自然にそうなっているもの。
+        </p>
+
+        <div class="concept__body">
+          <p>
+            当店は、下北沢と新代田のあいだ、代田の住宅街にある小さな美容室です。
+            席は2つ。1日にご案内するのは6名まで。
+            隣を気にせず、鏡を見ながら、ゆっくり話せる時間を大切にしています。
+          </p>
+          <p>
+            <strong>カウンセリングは、毎回15分以上。</strong>
+            髪の長さや量だけでなく、骨格・生えグセ・毛量・朝の支度にかけられる時間まで伺います。
+            「乾かすだけで決まる」スタイルは、そこから生まれます。
+          </p>
+          <p>
+            大きなサロンのように、たくさんの商品を並べることはしません。
+            本当に必要なものだけを、必要なときにご提案します。
+          </p>
+        </div>
+
+        <ul class="points">
+          <li>
+            <span class="points__no">01</span>
+            <div>
+              <h3>骨格から見る、似合うの設計</h3>
+              <p>横顔・耳の位置・首の長さまで確認して、伸ばしかけでも輪郭がきれいに見えるラインを切ります。</p>
+            </div>
+          </li>
+          <li>
+            <span class="points__no">02</span>
+            <div>
+              <h3>髪のクセと、正直に向き合う</h3>
+              <p>くせ毛・うねりは、無理に伸ばさず活かす方向もご提案。毎月のメンテナンス費用も含めて考えます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="points__no">03</span>
+            <div>
+              <h3>家での手入れまで、一緒に決める</h3>
+              <p>ドライヤー・アイロンの使い方、必要な道具。帰ってから再現できるところまでがカウンセリングです。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== メニュー・料金 ===================== -->
+<section class="section section--paper2" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Menu &amp; Price</span>
+      <h2 class="h2">メニューと料金<small>表示はすべて税込。長さ・毛量による追加料金は、カウンセリング時に必ず先にお伝えします。</small></h2>
+    </div>
+
+    <div class="menu-wrap">
+      <div class="menu-cols reveal">
+        <div class="menu-col">
+          <div class="menu-col__title"><span>Cut</span><b>カット</b></div>
+          <ul class="menu-list">
+            <li class="menu-row">
+              <div class="menu-row__name">カット<small>シャンプー・ブロー・スタイリング込み</small></div>
+              <div class="menu-row__price">¥5,500<em></em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">カット＋髪質改善トリートメント<small>うねり・広がりが気になる方に</small></div>
+              <div class="menu-row__price">¥11,000<em></em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">メンズカット<small>眉上バング・マッシュ・刈り上げ対応</small></div>
+              <div class="menu-row__price">¥4,400<em></em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">キッズカット（小学生まで）<small>ご家族でのご来店歓迎</small></div>
+              <div class="menu-row__price">¥3,300<em></em></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-col">
+          <div class="menu-col__title"><span>Color</span><b>カラー</b></div>
+          <ul class="menu-list">
+            <li class="menu-row">
+              <div class="menu-row__name">リタッチカラー<small>根元のみ。白髪ぼかしも可</small></div>
+              <div class="menu-row__price">¥5,500<em></em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">フルカラー<small>全体。色味はカウンセリングで調整</small></div>
+              <div class="menu-row__price">¥7,700<em></em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">ハイライト／バレイヤージュ<small>顔まわり4本〜。伸びても境目が目立ちにくい</small></div>
+              <div class="menu-row__price">¥6,600<em>〜</em></div>
+              <span class="menu-row__tag">人気</span>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">縮毛矯正（部分）<small>前髪・顔まわり・襟足のみ</small></div>
+              <div class="menu-row__price">¥6,600<em>〜</em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">縮毛矯正（全体）<small>ダメージを見ながら薬剤を選定</small></div>
+              <div class="menu-row__price">¥13,200<em></em></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-col">
+          <div class="menu-col__title"><span>Treatment &amp; Spa</span><b>トリートメント・スパ</b></div>
+          <ul class="menu-list">
+            <li class="menu-row">
+              <div class="menu-row__name">髪質改善トリートメント<small>ホームケア付き。約2ヶ月持ちます</small></div>
+              <div class="menu-row__price">¥7,700<em></em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">集中補修トリートメント<small>カラー・パーマ後のダメージに</small></div>
+              <div class="menu-row__price">¥4,400<em></em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">ヘッドスパ（20分）<small>首・肩までほぐす炭酸スパ</small></div>
+              <div class="menu-row__price">¥3,300<em></em></div>
+            </li>
+            <li class="menu-row">
+              <div class="menu-row__name">ヘッドスパ（40分）<small>ご予約時にお伝えください</small></div>
+              <div class="menu-row__price">¥5,500<em></em></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="set-card">
+          <span class="set-card__badge">FIRST VISIT</span>
+          <h3>はじめてのセット</h3>
+          <div class="set-card__amount"><b>¥12,100</b><span>税込／通常 ¥15,400</span></div>
+          <p class="set-card__time">所要 約2.5〜3時間（カウンセリング込み）</p>
+          <ul>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>カット（骨格カウンセリング付き）</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>フルカラー or ハイライト4本</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>髪質改善トリートメント</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ホームケアのご提案（購入不要）</li>
+          </ul>
+          <a class="btn btn--light btn--block" href="#booking">このセットで予約する</a>
+          <span class="btn-note">初回の方限定／佐伯指名の場合は指名料無料</span>
+        </div>
+
+        <ul class="menu-notes">
+          <li>・表示価格は税込です。施術時間・髪の長さにより変わる場合は、着席前にご案内します。</li>
+          <li>・ロング料金：肩下〜+¥1,100、胸下〜+¥2,200。</li>
+          <li>・お支払いは現金・クレジットカード・各種QR決済に対応しています。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== スタイル ===================== -->
+<section class="section section--ink" id="style">
+  <div class="container">
+    <div class="gallery-head reveal">
+      <div class="section-head">
+        <span class="eyebrow">Style Gallery</span>
+        <h2 class="h2">スタイルギャラリー<small>すべて当店でカットしたスタイルのイメージです。写真を持ち込んでいただいても構いません。</small></h2>
+      </div>
+      <p class="gallery-note">「このスタイルで予約」を押すと、予約フォームに希望スタイルが入ります。近いもので構いません。</p>
+    </div>
+
+    <ul class="gallery">
+      <li class="style-card reveal">
+        <div class="style-card__art">
+          <span class="style-card__no">01</span>
+          <svg viewBox="0 0 320 358" role="img" aria-label="ショートボブのスタイルイメージ">
+            <defs>
+              <linearGradient id="g1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#efe3d2"/><stop offset="100%" stop-color="#dcccB6"/></linearGradient>
+              <linearGradient id="g1h" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#463629"/><stop offset="100%" stop-color="#7a5c40"/></linearGradient>
+            </defs>
+            <rect width="320" height="358" fill="url(#g1bg)"/>
+            <circle cx="160" cy="150" r="96" fill="#f8f0e4" opacity=".6"/>
+            <path d="M60 358c4-56 46-88 100-88s96 32 100 88Z" fill="#f3e7d8"/>
+            <path d="M160 68c-56 0-84 38-84 92 0 30 4 54 10 66 8 16 22 18 32 10 8-6 10-18 10-30 0-26-2-46 4-58 6-12 16-16 28-16s22 4 28 16c6 12 4 32 4 58 0 12 2 24 10 30 10 8 24 6 32-10 6-12 10-36 10-66 0-54-28-92-84-92Z" fill="url(#g1h)"/>
+            <g fill="none" stroke="#b08f6b" stroke-width="1" opacity=".55"><path d="M108 140c-6 30-4 56 2 74M212 140c6 30 4 56-2 74M128 120c-8 34-10 62-6 82M192 120c8 34 10 62 6 82"/></g>
+            <path d="M160 68c-56 0-84 38-84 92 0 18 2 34 5 46 18-30 34-62 38-92 26-8 56-8 82 0 4 30 20 62 38 92 3-12 5-28 5-46 0-54-28-92-84-92Z" fill="#fff" opacity=".16"/>
+          </svg>
+        </div>
+        <div class="style-card__body">
+          <span class="style-card__cat">Short Bob</span>
+          <h3 class="style-card__name">首元すっきりのショートボブ</h3>
+          <p class="style-card__desc">あごラインで切りそろえ、耳まわりは薄く。乾かすだけで丸みが出ます。</p>
+          <p class="style-card__meta"><span>カット＋カラー 2.5h</span><span>¥9,900〜</span></p>
+          <a class="style-card__cta" href="#booking" data-style="ショートボブ（カット＋カラー）">このスタイルで予約
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <li class="style-card reveal">
+        <div class="style-card__art">
+          <span class="style-card__no">02</span>
+          <svg viewBox="0 0 320 358" role="img" aria-label="ロングウェーブのスタイルイメージ">
+            <defs>
+              <linearGradient id="g2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eed6cc"/><stop offset="100%" stop-color="#d9b6a8"/></linearGradient>
+              <linearGradient id="g2h" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#3a2a20"/><stop offset="55%" stop-color="#6b4a33"/><stop offset="100%" stop-color="#9a7150"/></linearGradient>
+            </defs>
+            <rect width="320" height="358" fill="url(#g2bg)"/>
+            <circle cx="160" cy="132" r="92" fill="#fbeee6" opacity=".55"/>
+            <path d="M46 358c6-46 52-74 114-74s108 28 114 74Z" fill="#f5e3d8"/>
+            <path d="M160 56c-62 0-92 42-92 100 0 34 2 62-4 92-4 22-14 40-24 56h60c8-26 10-56 8-86-2-30-6-56 0-72 6-16 24-28 52-28s46 12 52 28c6 16 2 42 0 72-2 30 0 60 8 86h60c-10-16-20-34-24-56-6-30-4-58-4-92 0-58-30-100-92-100Z" fill="url(#g2h)"/>
+            <g fill="none" stroke="#c69a72" stroke-width="1.1" opacity=".5">
+              <path d="M84 150c-8 44-6 90-2 128M100 132c-10 50-8 104-4 146"/>
+              <path d="M236 150c8 44 6 90 2 128M220 132c10 50 8 104 4 146"/>
+              <path d="M120 132c-4 40-2 82 2 112M200 132c4 40 2 82-2 112"/>
+            </g>
+            <path d="M160 56c-62 0-92 42-92 100 0 22 1 42 0 60 22-36 40-78 44-116 30-10 66-10 96 0 4 38 22 80 44 116-1-18 0-38 0-60 0-58-30-100-92-100Z" fill="#fff" opacity=".18"/>
+          </svg>
+        </div>
+        <div class="style-card__body">
+          <span class="style-card__cat">Long Wave</span>
+          <h3 class="style-card__name">鎖骨下のゆるウェーブ</h3>
+          <p class="style-card__desc">重さを抜いて、動きだけ残すロング。毛先は遊ばせて軽やかに。</p>
+          <p class="style-card__meta"><span>カット＋パーマ 3h</span><span>¥13,200〜</span></p>
+          <a class="style-card__cta" href="#booking" data-style="ロングウェーブ（カット＋パーマ）">このスタイルで予約
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <li class="style-card reveal">
+        <div class="style-card__art">
+          <span class="style-card__no">03</span>
+          <svg viewBox="0 0 320 358" role="img" aria-label="ショートカットのスタイルイメージ">
+            <defs>
+              <linearGradient id="g3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dfe6d8"/><stop offset="100%" stop-color="#c3cebc"/></linearGradient>
+              <linearGradient id="g3h" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#4a3f33"/><stop offset="100%" stop-color="#8a7059"/></linearGradient>
+            </defs>
+            <rect width="320" height="358" fill="url(#g3bg)"/>
+            <circle cx="160" cy="146" r="90" fill="#f2f5ec" opacity=".6"/>
+            <path d="M64 358c6-52 48-82 96-82s90 30 96 82Z" fill="#eef2e6"/>
+            <path d="M160 74c-48 0-78 32-78 84 0 24 4 42 10 52 8 12 20 12 28 4 6-6 6-16 4-26-4-16-8-30-4-40 4-12 18-20 40-20s36 8 40 20c4 10 0 24-4 40-2 10-2 20 4 26 8 8 20 8 28-4 6-10 10-28 10-52 0-52-30-84-78-84Z" fill="url(#g3h)"/>
+            <g fill="none" stroke="#c0a380" stroke-width="1" opacity=".55">
+              <path d="M110 128c-6 26-6 46-2 58M210 128c6 26 6 46 2 58M128 112c-4 22-4 38 0 48M192 112c4 22 4 38 0 48"/>
+            </g>
+            <path d="M160 74c-48 0-78 32-78 84 0 14 1 26 3 34 14-26 30-54 34-76 26-8 56-8 82 0 4 22 20 50 34 76 2-8 3-20 3-34 0-52-30-84-78-84Z" fill="#fff" opacity=".2"/>
+          </svg>
+        </div>
+        <div class="style-card__body">
+          <span class="style-card__cat">Short</span>
+          <h3 class="style-card__name">耳まわりすっきりのショート</h3>
+          <p class="style-card__desc">襟足を締めて、前髪は薄めに。乾かすだけで襟足が決まる形です。</p>
+          <p class="style-card__meta"><span>カット 1.2h</span><span>¥5,500</span></p>
+          <a class="style-card__cta" href="#booking" data-style="ショート（カットのみ）">このスタイルで予約
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <li class="style-card reveal">
+        <div class="style-card__art">
+          <span class="style-card__no">04</span>
+          <svg viewBox="0 0 320 358" role="img" aria-label="メンズショートのスタイルイメージ">
+            <defs>
+              <linearGradient id="g4bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dcdcd6"/><stop offset="100%" stop-color="#bdbdb5"/></linearGradient>
+              <linearGradient id="g4h" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#2b2723"/><stop offset="100%" stop-color="#57504a"/></linearGradient>
+            </defs>
+            <rect width="320" height="358" fill="url(#g4bg)"/>
+            <circle cx="160" cy="150" r="86" fill="#f2f2ee" opacity=".6"/>
+            <path d="M58 358c8-56 50-88 102-88s94 32 102 88Z" fill="#ececE6"/>
+            <path d="M160 78c-44 0-72 28-72 72 0 14 2 24 8 34 8 14 24 16 34 8 8-6 10-16 10-28 0-16-2-28 4-34 4-6 10-8 16-8s12 2 16 8c6 6 4 18 4 34 0 12 2 22 10 28 10 8 26 6 34-8 6-10 8-20 8-34 0-44-28-72-72-72Z" fill="url(#g4h)"/>
+            <g fill="none" stroke="#8d837b" stroke-width="1" opacity=".6">
+              <path d="M116 112c-4 26-4 50 0 66M204 112c4 26 4 50 0 66M136 98c-2 22-2 44 0 58M184 98c2 22 2 44 0 58"/>
+            </g>
+            <path d="M160 78c-44 0-72 28-72 72 0 8 1 14 2 20 14-24 28-46 34-64 24-6 48-6 72 0 6 18 20 40 34 64 1-6 2-12 2-20 0-44-28-72-72-72Z" fill="#fff" opacity=".18"/>
+            <path d="M108 236c14 14 32 22 52 22s38-8 52-22c-4 22-26 34-52 34s-48-12-52-34Z" fill="#2b2723" opacity=".18"/>
+          </svg>
+        </div>
+        <div class="style-card__body">
+          <span class="style-card__cat">Men's</span>
+          <h3 class="style-card__name">刈り上げマッシュ</h3>
+          <p class="style-card__desc">サイドはすっきり、トップは柔らかく。伸びても形が崩れにくい刈り方です。</p>
+          <p class="style-card__meta"><span>メンズカット 1h</span><span>¥4,400</span></p>
+          <a class="style-card__cta" href="#booking" data-style="メンズカット">このスタイルで予約
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <li class="style-card reveal">
+        <div class="style-card__art">
+          <span class="style-card__no">05</span>
+          <svg viewBox="0 0 320 358" role="img" aria-label="コッパーカラーのスタイルイメージ">
+            <defs>
+              <linearGradient id="g5bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9c9b4"/><stop offset="100%" stop-color="#d3a184"/></linearGradient>
+              <linearGradient id="g5h" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8e4a2b"/><stop offset="50%" stop-color="#b36a3f"/><stop offset="100%" stop-color="#d08f5c"/></linearGradient>
+            </defs>
+            <rect width="320" height="358" fill="url(#g5bg)"/>
+            <circle cx="160" cy="144" r="94" fill="#fbeade" opacity=".55"/>
+            <path d="M52 358c6-52 50-84 108-84s102 32 108 84Z" fill="#f7e0d2"/>
+            <path d="M160 62c-58 0-88 40-88 96 0 30 2 56-2 82-2 20-10 36-18 50h56c8-24 10-52 8-80-2-28-4-52 2-64 6-12 20-20 42-20s36 8 42 20c6 12 4 36 2 64-2 28 0 56 8 80h56c-8-14-16-30-18-50-4-26-2-52-2-82 0-56-30-96-88-96Z" fill="url(#g5h)"/>
+            <g fill="none" stroke="#f2c79f" stroke-width="1.2" opacity=".55">
+              <path d="M96 148c-6 40-4 78 0 108M112 130c-6 46-4 88 0 118"/>
+              <path d="M224 148c6 40 4 78 0 108M208 130c6 46 4 88 0 118"/>
+              <path d="M132 128c-4 38-2 70 2 96M188 128c4 38 2 70-2 96"/>
+            </g>
+            <path d="M160 62c-58 0-88 40-88 96 0 16 1 30 0 44 20-32 38-66 42-98 30-10 62-10 92 0 4 32 22 66 42 98-1-14 0-28 0-44 0-56-30-96-88-96Z" fill="#fff" opacity=".22"/>
+          </svg>
+        </div>
+        <div class="style-card__body">
+          <span class="style-card__cat">Color</span>
+          <h3 class="style-card__name">コッパーカラー</h3>
+          <p class="style-card__desc">オレンジ寄りの暖色。肌の色が明るく見える、秋から冬に人気の色です。</p>
+          <p class="style-card__meta"><span>カット＋カラー 2.5h</span><span>¥9,900〜</span></p>
+          <a class="style-card__cta" href="#booking" data-style="カラー（コッパー系）">このスタイルで予約
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <li class="style-card reveal">
+        <div class="style-card__art">
+          <span class="style-card__no">06</span>
+          <svg viewBox="0 0 320 358" role="img" aria-label="顔まわりハイライトのスタイルイメージ">
+            <defs>
+              <linearGradient id="g6bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2e8d6"/><stop offset="100%" stop-color="#ddd0ba"/></linearGradient>
+              <linearGradient id="g6h" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3c3128"/><stop offset="100%" stop-color="#715b45"/></linearGradient>
+            </defs>
+            <rect width="320" height="358" fill="url(#g6bg)"/>
+            <circle cx="160" cy="142" r="92" fill="#fbf4e8" opacity=".6"/>
+            <path d="M54 358c6-52 50-84 106-84s100 32 106 84Z" fill="#f8f0e2"/>
+            <path d="M160 64c-56 0-86 38-86 94 0 28 2 54-2 80-2 20-10 36-18 48h54c8-24 10-50 8-78-2-28-4-50 2-62 6-12 20-20 42-20s36 8 42 20c6 12 4 34 2 62-2 28 0 54 8 78h54c-8-12-16-28-18-48-4-26-2-52-2-80 0-56-30-94-86-94Z" fill="url(#g6h)"/>
+            <g fill="none" stroke="#f0dcbb" stroke-width="2.2" opacity=".75" stroke-linecap="round">
+              <path d="M118 116c-8 38-8 76-4 104M134 106c-8 40-6 82-2 112"/>
+              <path d="M202 116c8 38 8 76 4 104M186 106c8 40 6 82 2 112"/>
+            </g>
+            <g fill="none" stroke="#c6a983" stroke-width=".9" opacity=".5">
+              <path d="M160 100c-6 26-6 52-2 72M98 150c-4 32-2 62 2 84M222 150c4 32 2 62-2 84"/>
+            </g>
+            <path d="M160 64c-56 0-86 38-86 94 0 14 1 28 0 40 18-30 34-62 38-94 32-10 64-10 96 0 4 32 20 64 38 94-1-12 0-26 0-40 0-56-30-94-86-94Z" fill="#fff" opacity=".2"/>
+          </svg>
+        </div>
+        <div class="style-card__body">
+          <span class="style-card__cat">Highlight</span>
+          <h3 class="style-card__name">顔まわりハイライト</h3>
+          <p class="style-card__desc">4本だけ入れて、伸びても境目が出ない設計。透明感のある質感になります。</p>
+          <p class="style-card__meta"><span>ハイライト＋カット 2.5h</span><span>¥12,100〜</span></p>
+          <a class="style-card__cta" href="#booking" data-style="顔まわりハイライト">このスタイルで予約
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== スタイリスト ===================== -->
+<section class="section" id="stylist">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Stylist</span>
+      <h2 class="h2">切りたいのは、この2人。<small>予約時にどちらかを選べます。迷ったら「おまかせ」で構いません。</small></h2>
+    </div>
+
+    <div class="stylists">
+      <article class="stylist reveal">
+        <div class="stylist__art">
+          <svg viewBox="0 0 150 190" role="img" aria-label="風間玲奈のイラスト">
+            <defs><linearGradient id="s1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0e4d5"/><stop offset="100%" stop-color="#dcc9b2"/></linearGradient></defs>
+            <rect width="150" height="190" fill="url(#s1bg)"/>
+            <circle cx="75" cy="82" r="46" fill="#faf1e5" opacity=".6"/>
+            <path d="M18 190c4-32 28-48 57-48s53 16 57 48Z" fill="#efe2d2"/>
+            <path d="M75 32c-30 0-46 20-46 50 0 16 1 30-2 42-1 8-5 14-8 20h26c4-14 5-28 4-42-1-14-2-26 1-32 4-8 12-12 25-12s21 4 25 12c3 6 2 18 1 32-1 14 0 28 4 42h26c-3-6-7-12-8-20-3-12-2-26-2-42 0-30-16-50-46-50Z" fill="#4a3a2c"/>
+            <path d="M75 46c-16 0-25 11-25 28 0 16 8 27 25 27s25-11 25-27c0-17-9-28-25-28Z" fill="#f0d6bd"/>
+            <g fill="none" stroke="#a98a68" stroke-width=".8" opacity=".6"><path d="M40 78c-3 22-2 42 0 58M110 78c3 22 2 42 0 58"/></g>
+          </svg>
+        </div>
+        <div>
+          <p class="stylist__role">Owner / Stylist</p>
+          <h3 class="stylist__name">風間 玲奈<small>REINA KAZAMA</small></h3>
+          <p class="stylist__body">都内サロンで14年、うち7年は個人サロンで。骨格診断と髪質改善が専門です。「伸ばしかけ」「量だけ減らしたい」など、あいまいなご希望こそ歓迎します。</p>
+          <div class="stylist__tags"><span>骨格診断</span><span>大人ショート</span><span>くせ毛</span><span>髪質改善</span></div>
+          <p class="stylist__fee">指名料 <b>¥1,100</b> ／ カット <b>¥5,500</b></p>
+        </div>
+      </article>
+
+      <article class="stylist reveal">
+        <div class="stylist__art">
+          <svg viewBox="0 0 150 190" role="img" aria-label="佐伯悠のイラスト">
+            <defs><linearGradient id="s2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e7db"/><stop offset="100%" stop-color="#c8d2c0"/></linearGradient></defs>
+            <rect width="150" height="190" fill="url(#s2bg)"/>
+            <circle cx="75" cy="84" r="44" fill="#f4f7ee" opacity=".65"/>
+            <path d="M20 190c4-30 26-46 55-46s51 16 55 46Z" fill="#eef2e6"/>
+            <path d="M75 40c-24 0-38 16-38 40 0 10 1 18 4 24 4 8 12 8 17 4 3-2 4-6 4-12 0-10-1-18 2-22 3-4 7-5 11-5s8 1 11 5c3 4 2 12 2 22 0 6 1 10 4 12 5 4 13 4 17-4 3-6 4-14 4-24 0-24-14-40-38-40Z" fill="#3b342c"/>
+            <path d="M75 52c-14 0-22 9-22 24 0 13 7 22 22 22s22-9 22-22c0-15-8-24-22-24Z" fill="#eed0b4"/>
+            <g fill="none" stroke="#8e9488" stroke-width=".8" opacity=".6"><path d="M46 76c-2 20-1 38 1 52M104 76c2 20 1 38-1 52"/></g>
+          </svg>
+        </div>
+        <div>
+          <p class="stylist__role">Stylist</p>
+          <h3 class="stylist__name">佐伯 悠<small>YU SAEKI</small></h3>
+          <p class="stylist__body">カラーとハイライトが得意。ブリーチを使わない透明感カラー、伸びても境目が出ない配色を考えます。メンズの刈り上げも対応します。</p>
+          <div class="stylist__tags"><span>ハイライト</span><span>透明感カラー</span><span>メンズ</span><span>白髪ぼかし</span></div>
+          <p class="stylist__fee">指名料 <b>¥0</b> ／ カット <b>¥5,500</b></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ご予約の流れ ===================== -->
+<section class="section section--paper2" id="flow">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Flow</span>
+      <h2 class="h2">ご予約から、ご来店まで<small>電話が苦手な方へ。WebとLINEだけで完結できます。</small></h2>
+    </div>
+
+    <ol class="flow">
+      <li class="reveal">
+        <h3>WebかLINEで送信</h3>
+        <p>24時間受付。希望日時・メニュー・スタイリストを選ぶだけ。写真を送って相談もできます。</p>
+      </li>
+      <li class="reveal">
+        <h3>仮予約のご連絡</h3>
+        <p>当日中に、メールかLINEで空き状況をお返しします。この時点で日時が確定します。</p>
+      </li>
+      <li class="reveal">
+        <h3>カウンセリング</h3>
+        <p>ご来店後15分以上。髪の状態と朝の支度時間を伺ってから、鏡の前で形を決めます。</p>
+      </li>
+      <li class="reveal">
+        <h3>施術・アフター</h3>
+        <p>施術後はホームケアのご提案。次回の目安をLINEでお送りするので、忘れても大丈夫です。</p>
+      </li>
+    </ol>
+
+    <div class="flow__async reveal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span><b>電話がなくても予約できます。</b>営業時間外のご連絡も、翌営業日の朝にはお返事します。しつこい勧誘や確認の電話はしません。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== お客様の声 ===================== -->
+<section class="section" id="voice">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Voice</span>
+      <h2 class="h2">いらっしゃった方の声<small>ご来店時にお聞きしたご感想から、了承をいただいたものを掲載しています。</small></h2>
+    </div>
+
+    <ul class="voices">
+      <li class="voice reveal">
+        <div class="stars" aria-label="星5つ">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+        </div>
+        <p>「量を減らしたい」とだけ伝えたのに、骨格まで見て切ってくれました。朝、何もしなくても形になるのが本当に楽です。もう他のサロンには行けない。</p>
+        <div class="voice__who"><b>Kさん</b><span>30代・会社員</span></div>
+      </li>
+      <li class="voice reveal">
+        <div class="stars" aria-label="星5つ">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+        </div>
+        <p>初めてで緊張していましたが、席が2つしかないので静かで落ち着きました。カラーの説明も、色の名前ではなく「肌が明るく見える」基準で選んでくれたのが分かりやすかったです。</p>
+        <div class="voice__who"><b>Mさん</b><span>40代・自営業</span></div>
+      </li>
+      <li class="voice reveal">
+        <div class="stars" aria-label="星5つ">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.7 1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.7 7-.9L12 2Z"/></svg>
+        </div>
+        <p>仕事帰りに19時からお願いできるのがありがたい。次回の時期をLINEで教えてくれるので、伸びすぎてから慌てることがなくなりました。</p>
+        <div class="voice__who"><b>Tさん</b><span>20代・会社員</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section section--paper2" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2">よくあるご質問</h2>
+    </div>
+
+    <div class="faq reveal">
+      <details>
+        <summary>初めてです。何を伝えればいいか分かりません。</summary>
+        <div class="faq__a">「とにかく扱いやすく」「伸ばしたい」「職場で目立たない範囲で」など、それだけで大丈夫です。写真やスクリーンショットをお持ちいただければ、近い形に寄せていきます。</div>
+      </details>
+      <details>
+        <summary>当日予約はできますか？</summary>
+        <div class="faq__a">空きがあれば承ります。Web予約フォームの「ご希望の時間帯」にご記入いただければ、こちらから空き状況をお返しします。1日6名までのため、土日は前日までのご予約がおすすめです。</div>
+      </details>
+      <details>
+        <summary>電話が苦手なのですが、Webだけで完結しますか？</summary>
+        <div class="faq__a">はい。Web予約フォームまたはLINEでご連絡いただければ、確認もご案内もメール・LINEで行います。どうしても必要な場合を除き、こちらからお電話することはありません。</div>
+      </details>
+      <details>
+        <summary>カラーだけ、トリートメントだけでも大丈夫ですか？</summary>
+        <div class="faq__a">もちろんです。カットなしのカラー、前髪カットのみ、トリートメントのみも承ります。メニュー表にない組み合わせは、ご予約時のメッセージでご相談ください。</div>
+      </details>
+      <details>
+        <summary>子ども連れでも入れますか？</summary>
+        <div class="faq__a">席が2つだけの小さな店内ですが、ベビーカーでお入りいただけます。キッズカットもご用意しています。混み合う時間を避けたい場合は、ご予約時にその旨をお知らせください。</div>
+      </details>
+      <details>
+        <summary>支払い方法を教えてください。</summary>
+        <div class="faq__a">現金、クレジットカード（Visa / Mastercard / JCB / AMEX）、各種QRコード決済に対応しています。施術後の追加料金は、必ず事前にご案内します。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== アクセス ===================== -->
+<section class="section" id="access">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Access</span>
+      <h2 class="h2">アクセス<small>新代田駅から徒歩4分。環七から一本入った住宅街、2階の白い扉が目印です。</small></h2>
+    </div>
+
+    <div class="access">
+      <div class="reveal">
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th>住所</th>
+              <td>〒155-0033<br>東京都世田谷区代田5-32-8 風見ビル 2F</td>
+            </tr>
+            <tr>
+              <th>電話</th>
+              <td><a href="tel:0300000000">03-0000-0000</a></td>
+            </tr>
+            <tr>
+              <th>営業時間</th>
+              <td>平日 11:00–20:00（最終受付 18:30）<br>土日祝 10:00–19:00（最終受付 17:30）</td>
+            </tr>
+            <tr>
+              <th>定休日</th>
+              <td>火曜日・第2水曜日</td>
+            </tr>
+            <tr>
+              <th>お支払い</th>
+              <td>現金・クレジットカード・各種QR決済</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="routes">
+          <li class="route">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span><b>京王井の頭線「新代田駅」</b> 改札を出て左、環七を渡って徒歩4分</span>
+          </li>
+          <li class="route">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 15V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7.5" cy="17.5" r="1.7" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="17.5" r="1.7" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span><b>京王井の頭線「下北沢駅」</b> 北口から徒歩11分（商店街経由）</span>
+          </li>
+          <li class="route">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="17" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="17" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M9 17h6M6 14V7h7l3 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>自転車の方</b> 建物裏に駐輪スペースあり（2台）</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 実案件では、この map-card__canvas 内にGoogleマップのiframeを差し込むと地図が表示されます -->
+      <div class="map-card reveal">
+        <div class="map-card__canvas" role="img" aria-label="店舗周辺の地図（イメージ）">
+          <div class="map-pin">
+            <span class="map-pin__dot">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11l9-7 9 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v10h12V10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="map-pin__label">Atelier Kaze Hair</span>
+          </div>
+        </div>
+        <div class="map-card__foot">
+          <p>地図はイメージです。タップでGoogleマップが開きます。</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E4%BB%A3%E7%94%B05-32-8" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+            Googleマップで開く
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 予約 ===================== -->
+<section class="section section--ink" id="booking">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reservation</span>
+      <h2 class="h2">ご予約・ご相談<small>24時間、WebとLINEで受け付けています。いただいたご希望に、当日中に空き状況をお返しします。</small></h2>
+    </div>
+
+    <div class="booking" style="margin-top:46px">
+      <div class="booking__aside reveal">
+        <!-- LINEのURLは、実案件では公式アカウントのURL（https://lin.ee/xxxx）に差し替えてください -->
+        <a class="contact-card" href="#booking">
+          <span class="contact-card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span>
+            <small>LINEで相談・予約</small>
+            <strong>@kaze-hair</strong>
+            <em>写真を送って相談できます</em>
+          </span>
+        </a>
+
+        <a class="contact-card" href="mailto:hello@atelier-kaze.example">
+          <span class="contact-card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>
+            <small>メールで相談</small>
+            <strong>hello@atelier-kaze.example</strong>
+            <em>翌営業日中にお返事します</em>
+          </span>
+        </a>
+
+        <a class="contact-card" href="tel:0300000000">
+          <span class="contact-card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5A2.5 2.5 0 0 1 6.5 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span>
+            <small>お電話（営業時間内）</small>
+            <strong>03-0000-0000</strong>
+            <em>11:00–20:00 / 火曜定休</em>
+          </span>
+        </a>
+
+        <div class="note-box">
+          <strong>はじめての方へ</strong>
+          「どのメニューがいいか分からない」「写真を見て相談したい」だけでも構いません。
+          無理な物販・回数券のご提案はしません。まずは今の髪の状態をお聞かせください。
+        </div>
+      </div>
+
+      <div class="booking__card reveal">
+        <div class="booking__card-head">
+          <h3>Web予約フォーム</h3>
+          <span>24H / NO CALL NEEDED</span>
+        </div>
+
+        <form id="js-booking-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">お名前 <span class="req">必須</span></label>
+              <input type="text" id="f-name" name="name" placeholder="例：山田 花子" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-kana">ふりがな <span class="opt">任意</span></label>
+              <input type="text" id="f-kana" name="kana" placeholder="例：やまだ はなこ">
+            </div>
+            <div class="field">
+              <label for="f-tel">電話番号 <span class="req">必須</span></label>
+              <input type="tel" id="f-tel" name="tel" placeholder="例：090-1234-5678" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="f-mail">メールアドレス <span class="req">必須</span></label>
+              <input type="email" id="f-mail" name="email" placeholder="例：example@mail.com" autocomplete="email" required>
+            </div>
+
+            <div class="field field--full">
+              <label for="f-menu">ご希望のメニュー <span class="req">必須</span></label>
+              <select id="f-menu" name="menu" required>
+                <option value="">選択してください</option>
+                <option>はじめてのセット（カット＋カラー＋TR）¥12,100</option>
+                <option>カット ¥5,500</option>
+                <option>カット＋カラー ¥9,900</option>
+                <option>カット＋髪質改善トリートメント ¥11,000</option>
+                <option>カラー（リタッチ／フル）</option>
+                <option>ハイライト／バレイヤージュ</option>
+                <option>縮毛矯正（部分／全体）</option>
+                <option>ヘッドスパ</option>
+                <option>メンズカット ¥4,400</option>
+                <option>まだ決めていない・相談したい</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-stylist">ご希望のスタイリスト <span class="opt">任意</span></label>
+              <select id="f-stylist" name="stylist">
+                <option value="">おまかせ</option>
+                <option>風間 玲奈（指名料 ¥1,100）</option>
+                <option>佐伯 悠（指名料 ¥0）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-style">ご希望のスタイル <span class="opt">任意</span></label>
+              <input type="text" id="f-style" name="style" placeholder="例：ショートボブ、顔まわり明るく">
+            </div>
+
+            <div class="field">
+              <label for="f-date">ご希望の日 <span class="req">必須</span></label>
+              <input type="date" id="f-date" name="date" required>
+            </div>
+            <div class="field">
+              <label for="f-time">ご希望の時間帯 <span class="opt">任意</span></label>
+              <select id="f-time" name="time">
+                <option value="">指定なし</option>
+                <option>11:00–13:00</option>
+                <option>13:00–15:00</option>
+                <option>15:00–17:00</option>
+                <option>17:00–19:00</option>
+                <option>19:00以降（平日のみ）</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="f-message">ご相談内容 <span class="opt">任意</span></label>
+              <textarea id="f-message" name="message" placeholder="例：髪が広がるのが悩みです。初めてです。写真をLINEで送ってもいいですか？"></textarea>
+            </div>
+
+            <label class="form-consent">
+              <input type="checkbox" name="agree" required>
+              ご予約の確認連絡のために、入力内容を利用することに同意します。（デモサイトのため、実際の送信は行われません）
+            </label>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn--clay btn--block">
+                この内容で予約を申し込む
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span class="btn-note" style="text-align:center">※ この時点では予約は確定しません。空き状況をご連絡します。</span>
+            </div>
+          </div>
+
+          <div class="form-done" id="js-form-done" role="status">
+            <strong>ご入力ありがとうございます。</strong><br>
+            ご希望の内容を受け付けました。当日中に、メールまたはLINEで空き状況をお返しします。
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== フッター ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand__name">Atelier Kaze Hair</span>
+        <span class="brand__sub" style="display:block;margin-top:4px">Shimokitazawa / Daita</span>
+        <p>
+          東京都世田谷区代田5-32-8 風見ビル 2F<br>
+          京王井の頭線「新代田駅」徒歩4分<br>
+          TEL 03-0000-0000 ／ 火曜・第2水曜定休
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#concept">コンセプト</a></li>
+          <li><a href="#menu">メニュー・料金</a></li>
+          <li><a href="#style">スタイルギャラリー</a></li>
+          <li><a href="#stylist">スタイリスト</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#voice">お客様の声</a></li>
+          <li><a href="#faq">よくあるご質問</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#booking">Web予約</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Atelier Kaze Hair. All rights reserved.</span>
+      <span><a href="#">プライバシーポリシー</a> ／ <a href="#">特定商取引法に基づく表記</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- モバイル固定バー -->
+<div class="mobile-bar">
+  <a class="btn btn--ghost" href="#booking">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    LINE
+  </a>
+  <a class="btn" href="#booking">Web予約（24時間）</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- ヘッダーの影 ---------- */
+  var header = document.getElementById('js-header');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- モバイルナビ ---------- */
+  var toggle = document.getElementById('js-nav-toggle');
+  var drawer = document.getElementById('js-mobile-nav');
+  var closeDrawer = function(){
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','メニューを開く');
+    drawer.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
+  toggle.addEventListener('click', function(){
+    var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    if (isOpen) { closeDrawer(); return; }
+    toggle.setAttribute('aria-expanded','true');
+    toggle.setAttribute('aria-label','メニューを閉じる');
+    drawer.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  });
+  drawer.addEventListener('click', function(e){
+    if (e.target.closest('a')) closeDrawer();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  /* ---------- スクロール表示 ---------- */
+  var targets = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin:'0px 0px -10% 0px', threshold:0.08 });
+    targets.forEach(function(el, i){
+      el.style.transitionDelay = (i % 3) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    targets.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* ---------- ギャラリー → 予約フォームへ希望スタイルを引き継ぐ ---------- */
+  var styleInput = document.getElementById('f-style');
+  document.querySelectorAll('[data-style]').forEach(function(link){
+    link.addEventListener('click', function(){
+      if (!styleInput) return;
+      styleInput.value = link.getAttribute('data-style');
+      styleInput.style.borderColor = '#a96a4f';
+      window.setTimeout(function(){ styleInput.style.borderColor = ''; }, 1600);
+    });
+  });
+
+  /* ---------- 予約フォーム（デモ） ---------- */
+  var form = document.getElementById('js-booking-form');
+  var done = document.getElementById('js-form-done');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var missing = [];
+      ['f-name','f-tel','f-mail','f-menu','f-date'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (!el.value) { missing.push(id); el.style.borderColor = '#b4573a'; }
+        else { el.style.borderColor = ''; }
+      });
+      var mail = document.getElementById('f-mail');
+      var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value);
+      var agree = form.querySelector('input[name="agree"]');
+      if (missing.length) {
+        done.classList.remove('is-visible');
+        alert('必須項目を入力してください。');
+        return;
+      }
+      if (!mailOk) {
+        mail.style.borderColor = '#b4573a';
+        alert('メールアドレスの形式をご確認ください。');
+        return;
+      }
+      if (!agree.checked) {
+        done.classList.remove('is-visible');
+        alert('「個人情報の利用に同意」にチェックを入れてください。');
+        return;
+      }
+      done.classList.add('is-visible');
+      done.scrollIntoView({ behavior:'smooth', block:'center' });
+      form.querySelector('button[type="submit"]').textContent = '送信しました';
+    });
+  }
+
+  /* ---------- 今日以降の日付のみ選択可 ---------- */
+  var dateInput = document.getElementById('f-date');
+  if (dateInput) {
+    var t = new Date();
+    var iso = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+    dateInput.min = iso;
+  }
+})();
+</script>
+</body>
+</html>
