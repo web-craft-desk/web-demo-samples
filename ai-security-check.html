@@ -257,6 +257,8 @@
   .action-pts{margin-left:auto;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
   .action-do{font-size:13.5px;line-height:1.75;color:#334155}
   .action-do b{color:var(--ink)}
+  .action.action-done{border-left-color:var(--green);background:#F0FDF4}
+  .action.action-done .action-do{color:#166534;font-weight:600}
 
   /* ---------- CTA ---------- */
   .cta{
@@ -483,7 +485,7 @@
 
       <div class="block">
         <div class="block-title"><h3>優先改善アクション TOP3</h3><span>今日から着手</span></div>
-        <p class="block-lead">点数の低かった設問から、効果の大きい順に3つ選びました。</p>
+        <p class="block-lead" id="actionLead">点数の低かった設問から、効果の大きい順に3つ選びました。</p>
         <ol class="actions" id="actionList"></ol>
       </div>
 
@@ -800,8 +802,8 @@
       return { key:c.key, title:c.title, short:c.short, pts:pts, max:max, pct: max ? (pts / max) * 100 : 0, rows:rows };
     });
 
-    /* 優先アクション：達成率が低い順 → 素点が低い順 → 配点が大きい順 */
-    var priorities = perQuestion.slice().sort(function(a, b){
+    /* 優先アクション：満点でない設問だけを、達成率が低い順 → 素点が低い順 → 配点が大きい順 */
+    var priorities = perQuestion.filter(function(r){ return r.ratio < 1; }).sort(function(a, b){
       if (a.ratio !== b.ratio) return a.ratio - b.ratio;
       if (a.pts !== b.pts) return a.pts - b.pts;
       if (a.max !== b.max) return b.max - a.max;
@@ -986,13 +988,28 @@
     /* 弱点カテゴリ */
     var wq = res.weakestQuestion;
     var wpct = Math.round(res.weakest.pct);
-    document.getElementById('weakText').innerHTML =
-      '最も弱い領域は<b>カテゴリ' + res.weakest.key + '：' + esc(res.weakest.title) + '（' + wpct + '%）</b>。' +
-      'まずは「' + esc(wq.q.name) + '」から着手しましょう。<span class="weak-do">' +
-      esc(wq.pts > 0 ? wq.q.action.mid : wq.q.action.low) + '</span>';
+    if (wpct >= 100){
+      document.getElementById('weakText').innerHTML =
+        '<b>4カテゴリすべて満点です。</b>不足している領域はありません。半年に一度の見直し（ツールの追加・プラン変更・人の入れ替わり）だけを予定に入れておきましょう。';
+    } else {
+      document.getElementById('weakText').innerHTML =
+        '最も弱い領域は<b>カテゴリ' + res.weakest.key + '：' + esc(res.weakest.title) + '（' + wpct + '%）</b>。' +
+        'まずは「' + esc(wq.q.name) + '」から着手しましょう。<span class="weak-do">' +
+        esc(wq.pts > 0 ? wq.q.action.mid : wq.q.action.low) + '</span>';
+    }
 
     /* TOP3 */
     var acts = '';
+    var lead = document.getElementById('actionLead');
+    if (res.priorities.length === 0){
+      lead.textContent = 'すべての項目が最高評価です。';
+      acts = '<li class="action action-done"><div class="action-head">' +
+        '<span class="action-cat">完了</span>' +
+        '<span class="action-name">優先して着手すべき項目はありません</span>' +
+        '</div><p class="action-do">この状態を保つため、半年に一度の見直しと、アカウント台帳の更新だけを続けてください。</p></li>';
+    } else if (res.priorities.length < 3){
+      lead.textContent = '満点ではなかった設問は' + res.priorities.length + 'つです。そこから着手しましょう。';
+    }
     res.priorities.forEach(function(r, i){
       var label = r.pts > 0 ? r.q.action.mid : r.q.action.low;
       acts += '<li class="action">' +
