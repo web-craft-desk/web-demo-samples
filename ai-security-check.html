@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIセキュリティ 無料セルフ診断（12問・2分）｜中小企業・スモールチーム向け</title>
+<meta name="description" content="生成AIの社内利用ルール、機密情報の保護、アカウント管理、出力物の確認を12問で診断。0〜100点のスコアと4段階ランク、優先改善アクションTOP3がその場で分かります。登録不要・入力内容はブラウザ内だけで計算します。">
+<meta name="theme-color" content="#0F172A">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230F172A'/%3E%3Cpath d='M20 9l9 3.6v7.6c0 5.2-3.6 8.6-9 10.4-5.4-1.8-9-5.2-9-10.4v-7.6L20 9z' fill='none' stroke='%2360A5FA' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0F172A;
+    --navy-2:#1E293B;
+    --ink:#0F172A;
+    --body:#334155;
+    --muted:#64748B;
+    --line:#E2E8F0;
+    --line-2:#CBD5E1;
+    --bg:#FFFFFF;
+    --bg-soft:#F8FAFC;
+    --blue:#2563EB;
+    --blue-dark:#1D4ED8;
+    --blue-soft:#EFF6FF;
+    --green:#16A34A;
+    --amber:#D97706;
+    --red:#DC2626;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px -18px rgba(15,23,42,.35);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font-family:var(--font);font-size:16px;line-height:1.75;
+    letter-spacing:.01em;
+    font-feature-settings:"palt" 1;
+  }
+  h1,h2,h3,h4,p,li,dl,dd,dt,legend{margin:0;overflow-wrap:break-word}
+  h1,h2,h3{color:var(--ink);line-height:1.45;font-weight:700;text-wrap:balance}
+  a{color:var(--blue)}
+  img,svg{max-width:100%}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- site header ---------- */
+  .site{background:var(--navy);color:#fff}
+  .site-inner{display:flex;align-items:center;gap:10px;min-height:52px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .site-mark{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;letter-spacing:.04em}
+  .site-mark svg{width:20px;height:20px;flex:0 0 auto}
+  .site-sub{font-size:11.5px;color:#94A3B8;letter-spacing:.06em;margin-left:auto}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:clamp(40px,6vw,68px) 0 clamp(30px,4vw,44px);
+    background:radial-gradient(1100px 380px at 82% -12%,#EFF6FF 0%,rgba(239,246,255,0) 62%),#fff;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;
+    color:var(--blue);background:var(--blue-soft);border:1px solid #DBEAFE;
+    border-radius:999px;padding:4px 12px;margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(27px,4.3vw,42px);font-weight:800;letter-spacing:-.01em;line-height:1.38;
+    margin-bottom:18px;
+  }
+  h1 .hl{
+    background:linear-gradient(transparent 62%,#BFDBFE 62%);
+    padding:0 .06em;
+  }
+  .hero-lead{font-size:clamp(14.5px,1.7vw,16px);color:#3F4A5C;max-width:38em}
+  .hero-lead strong{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 0}
+  .chips li{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#475569;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+  }
+  .chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .privacy{
+    display:flex;gap:12px;align-items:flex-start;margin-top:24px;
+    background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;
+    padding:14px 16px;font-size:13px;line-height:1.7;color:#0C4A6E;
+  }
+  .privacy svg{width:18px;height:18px;flex:0 0 auto;margin-top:3px;color:#0284C7}
+  .privacy b{color:#075985}
+
+  /* ---------- form ---------- */
+  .form-section{padding:36px 0 8px}
+  .progress-dock{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:11px 0 12px;margin-bottom:26px;
+  }
+  .progress-inner{display:flex;flex-direction:column;gap:7px}
+  .progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .progress-label{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .progress-label .done{color:var(--blue);font-size:15px}
+  .progress-pct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .track{height:7px;background:#EEF2F7;border-radius:999px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#3B82F6,#2563EB);border-radius:999px;transition:width .35s ease}
+
+  .cat{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:clamp(18px,3.2vw,30px);margin:0 0 20px;box-shadow:var(--shadow);
+  }
+  .cat-head{display:flex;align-items:flex-start;gap:13px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .cat-badge{
+    flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+    background:var(--navy);color:#fff;display:grid;place-items:center;
+    font-weight:800;font-size:17px;letter-spacing:.02em;
+  }
+  .cat-head h2{font-size:clamp(16.5px,2.3vw,19.5px);margin-top:1px}
+  .cat-desc{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:3px}
+  .cat-points{
+    margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:700;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;
+  }
+
+  fieldset.q{border:0;margin:0;padding:22px 0 6px;scroll-margin-top:104px}
+  fieldset.q + fieldset.q{border-top:1px dashed var(--line)}
+  legend{padding:0;margin:0 0 14px;font-weight:700;font-size:15px;line-height:1.7;color:var(--ink);float:none;width:100%}
+  .q-num{
+    display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:25px;
+    border-radius:7px;background:var(--bg-soft);border:1px solid var(--line);
+    color:var(--muted);font-size:11.5px;font-weight:800;margin-right:8px;
+    vertical-align:1.5px;font-variant-numeric:tabular-nums;
+  }
+  .opts{display:grid;gap:9px}
+  .opt{
+    position:relative;display:flex;align-items:flex-start;gap:12px;
+    border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;
+    background:#fff;cursor:pointer;
+    transition:border-color .16s ease,background .16s ease,box-shadow .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opt:hover{border-color:var(--line-2);background:var(--bg-soft)}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+  .opt .dot{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+    border:2px solid var(--line-2);margin-top:2px;
+    display:grid;place-items:center;transition:border-color .16s ease;
+  }
+  .opt .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:transparent;transition:background .16s ease}
+  .opt.is-checked,.opt:has(input:checked){
+    border-color:var(--blue);background:var(--blue-soft);
+    box-shadow:inset 0 0 0 1px var(--blue);
+  }
+  .opt.is-checked .dot,.opt:has(input:checked) .dot{border-color:var(--blue)}
+  .opt.is-checked .dot::after,.opt:has(input:checked) .dot::after{background:var(--blue)}
+  .opt:has(input:focus-visible){outline:3px solid #93C5FD;outline-offset:2px}
+  .opt-text{font-size:14.5px;line-height:1.65;color:#1E293B}
+  .opt.is-checked .opt-text,.opt:has(input:checked) .opt-text{color:var(--navy);font-weight:600}
+
+  .q-error{display:none;font-size:12.5px;font-weight:700;color:var(--red);margin-top:10px}
+  fieldset.q.is-missing .q-error{display:block}
+  fieldset.q.is-missing .opt{border-color:#FCA5A5;background:#FEF2F2}
+  fieldset.q.is-missing .q-num{background:#FEE2E2;border-color:#FCA5A5;color:var(--red)}
+
+  .submit-area{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:clamp(22px,3vw,30px);margin:0 0 8px;text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .submit-note{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .submit-note.is-error{color:var(--red);font-weight:700}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:inherit;font-size:15px;font-weight:700;line-height:1.4;
+    border-radius:11px;padding:13px 24px;min-height:48px;
+    border:1.5px solid transparent;cursor:pointer;text-decoration:none;
+    transition:background .16s ease,border-color .16s ease,transform .12s ease,box-shadow .16s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px -8px rgba(37,99,235,.6)}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-primary:focus-visible,.btn-ghost:focus-visible,.btn-line:focus-visible{outline:3px solid #93C5FD;outline-offset:3px}
+  .btn-lg{font-size:16.5px;padding:16px 38px;min-height:56px;width:100%;max-width:420px}
+  .btn-ghost{background:transparent;color:var(--muted);font-weight:600;font-size:13.5px;padding:10px 16px;min-height:44px}
+  .btn-ghost:hover{color:var(--ink);background:var(--bg-soft)}
+  .btn-line{background:#fff;color:var(--navy);border-color:var(--line-2)}
+  .btn-line:hover{border-color:var(--navy);background:var(--bg-soft)}
+  .submit-actions{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .btn svg{width:18px;height:18px;flex:0 0 auto}
+
+  /* ---------- results ---------- */
+  .result-section{padding:36px 0 0}
+  .result-head{margin-bottom:22px;scroll-margin-top:24px}
+  .result-head h2{font-size:clamp(22px,3.2vw,30px);margin-top:8px}
+  .result-date{font-size:12px;color:var(--muted);margin-top:8px}
+
+  .score-card{
+    background:linear-gradient(150deg,#0F172A 0%,#1E293B 100%);
+    color:#fff;border-radius:20px;padding:clamp(22px,3.4vw,32px);
+    display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;
+  }
+  .score-card::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(96,165,250,.28),rgba(96,165,250,0) 70%);
+  }
+  .score-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+  .score-label{font-size:12px;letter-spacing:.14em;font-weight:700;color:#94A3B8}
+  .rank-pill{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;
+    border-radius:999px;padding:5px 13px;color:#fff;background:var(--blue);
+  }
+  .rank-pill .r{font-size:15px;line-height:1}
+  .score-value{display:flex;align-items:baseline;gap:8px;position:relative;z-index:1;margin-top:6px}
+  .score-num{font-size:clamp(52px,9vw,72px);font-weight:800;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .score-max{font-size:15px;color:#94A3B8;font-weight:700}
+  .score-rankname{font-size:14px;color:#CBD5E1;position:relative;z-index:1;margin-top:2px}
+  .score-comment{font-size:14px;line-height:1.8;color:#E2E8F0;position:relative;z-index:1;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+
+  .weak-callout{
+    display:flex;gap:12px;align-items:flex-start;background:#FFFBEB;border:1px solid #FDE68A;
+    border-radius:12px;padding:14px 16px;margin:16px 0 0;font-size:13.5px;line-height:1.7;color:#78350F;
+  }
+  .weak-callout svg{width:18px;height:18px;flex:0 0 auto;margin-top:3px;color:var(--amber)}
+  .weak-callout b{color:#451A03}
+  .weak-callout .weak-do{display:block;margin-top:4px;color:#451A03;font-weight:600}
+
+  .block{margin-top:32px}
+  .block-title{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .block-title h3{font-size:17px}
+  .block-title span{font-size:12px;color:var(--muted)}
+  .block-lead{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+  .bars{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px);box-shadow:var(--shadow)}
+  .bar{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline}
+  .bar-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .bar-name .k{color:var(--muted);font-weight:700;margin-right:6px}
+  .bar-val{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar-val b{color:var(--ink);font-size:14px}
+  .bar-track{grid-column:1 / -1;height:10px;border-radius:999px;background:#EEF2F7;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;width:0;transition:width .5s ease}
+  .bar-fill.g{background:linear-gradient(90deg,#22C55E,#16A34A)}
+  .bar-fill.b{background:linear-gradient(90deg,#60A5FA,#2563EB)}
+  .bar-fill.a{background:linear-gradient(90deg,#FBBF24,#D97706)}
+  .bar-fill.r{background:linear-gradient(90deg,#F87171,#DC2626)}
+
+  .actions{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:act}
+  .action{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);
+    border-radius:12px;padding:15px 18px;box-shadow:var(--shadow);counter-increment:act;
+  }
+  .action-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+  .action-no{
+    display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:6px;
+    background:var(--blue);color:#fff;font-size:11px;font-weight:800;
+  }
+  .action-cat{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .action-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .action-pts{margin-left:auto;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+  .action-do{font-size:13.5px;line-height:1.75;color:#334155}
+  .action-do b{color:var(--ink)}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    margin-top:36px;border-radius:20px;padding:clamp(22px,3.6vw,34px);
+    background:linear-gradient(180deg,#F8FAFC 0%,#EFF6FF 100%);
+    border:1px solid #DBEAFE;
+  }
+  .cta-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--blue);margin-bottom:8px}
+  .cta h2{font-size:clamp(20px,3vw,26px);margin-bottom:10px}
+  .cta-lead{font-size:14px;line-height:1.85;color:#334155;max-width:44em}
+  .kit-grid{display:grid;gap:12px;grid-template-columns:1fr;margin-top:20px}
+  .kit-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+  .kit-item h3{font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .kit-item h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--blue);flex:0 0 auto}
+  .kit-item p{font-size:13px;line-height:1.7;color:#475569}
+  .qs-title{font-size:14px;margin:26px 0 10px}
+  .qs{list-style:none;padding:0;margin:0;display:grid;gap:7px;counter-reset:qs}
+  .qs li{
+    display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.7;color:#1E293B;
+    background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px;counter-increment:qs;
+  }
+  .qs li::before{
+    content:counter(qs);flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+    background:var(--navy);color:#fff;font-size:11px;font-weight:800;
+    display:grid;place-items:center;margin-top:2px;
+  }
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .cta-note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}
+
+  .result-actions{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .result-actions .btn-ghost{margin-left:auto}
+
+  /* ---------- about / footer ---------- */
+  .about{padding:40px 0 0}
+  .about-box{border-top:1px solid var(--line);padding-top:26px}
+  .about h2{font-size:15px;margin-bottom:8px}
+  .about p{font-size:12.5px;line-height:1.9;color:var(--muted)}
+  .foot{margin-top:36px;background:var(--bg-soft);border-top:1px solid var(--line);padding:26px 0 34px}
+  .foot-inner{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.8}
+  .foot-brand{font-weight:700;color:var(--ink);letter-spacing:.04em}
+  .foot small{font-size:11.5px;display:block;margin-top:2px}
+
+  .print-only{display:none}
+
+  @media(min-width:720px){
+    .kit-grid{grid-template-columns:repeat(3,1fr)}
+    .score-card{padding:32px 34px}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 18px}
+    body{font-size:15.5px}
+    .site-sub{display:none}
+    .cat-points{display:none}
+    .cat-head{gap:11px}
+    .cat-badge{width:38px;height:38px;border-radius:10px;font-size:15px}
+    .opt{padding:13px 14px;gap:11px}
+    .opt-text{font-size:14px}
+    fieldset.q{padding-top:20px}
+    .score-card{border-radius:16px}
+    .result-actions .btn{width:100%;margin-left:0}
+    .result-actions .btn-ghost{margin-left:0}
+    .action-pts{margin-left:0}
+  }
+
+  /* ---------- print (A4 report) ---------- */
+  @media print{
+    @page{size:A4;margin:11mm}
+    html{scroll-behavior:auto}
+    body{background:#fff;color:#111;font-size:9.6pt;line-height:1.5}
+    .site,.hero,.form-section,.about,.foot,.result-actions,.cta-actions,.result-date,.q-error{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .result-section{padding:0}
+    .print-only{display:block!important}
+    .report-head{border-bottom:2px solid #0F172A;padding-bottom:6px;margin-bottom:12px}
+    .report-head .rt{font-size:15pt;font-weight:800;color:#0F172A;letter-spacing:.02em}
+    .report-head .rm{font-size:9pt;color:#334155;margin-top:2px}
+    .report-head .rb{font-size:8pt;color:#64748B;margin-top:2px;letter-spacing:.04em}
+    h1,h2,h3{color:#0F172A}
+    .result-head{margin-bottom:10px}
+    .result-head .eyebrow{display:none}
+    .result-head h2{font-size:14pt;margin-top:0}
+    .score-card{
+      background:#0F172A!important;color:#fff!important;border-radius:10px;
+      padding:14px 18px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+      display:flex;flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap;
+    }
+    .score-card::after{display:none}
+    .score-top{order:2;margin-left:auto}
+    .score-label{color:#CBD5E1;font-size:8.5pt}
+    .score-value{margin:0}
+    .score-num{font-size:34pt}
+    .score-max{font-size:10pt}
+    .score-rankname{font-size:9pt;margin:0}
+    .score-comment{display:none}
+    .weak-callout{margin-top:8px;padding:8px 12px;font-size:9pt;background:#FFFBEB!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .block{margin-top:12px}
+    .block-title{margin-bottom:2px}
+    .block-title h3{font-size:11pt}
+    .block-title span,.block-lead{font-size:8pt}
+    .bars{padding:10px 14px;gap:7px;box-shadow:none;border-radius:8px}
+    .bar-name{font-size:9pt}
+    .bar-val{font-size:8.5pt}
+    .bar-track{height:7px}
+    .bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .action{padding:8px 12px;border-radius:8px;box-shadow:none;break-inside:avoid}
+    .action-name{font-size:9.5pt}
+    .action-do{font-size:9pt;line-height:1.5}
+    .action-pts{font-size:8pt}
+    .cta{margin-top:12px;padding:12px 16px;border-radius:10px;background:#F8FAFC!important;border:1px solid #CBD5E1;break-inside:avoid}
+    .cta-eyebrow{display:none}
+    .cta h2{font-size:11.5pt;margin-bottom:4px}
+    .cta-lead{font-size:9pt}
+    .kit-grid{display:none}
+    .qs-title{display:none}
+    .qs{display:none}
+    .cta-note{font-size:8pt;margin-top:6px}
+    a{color:#0F172A;text-decoration:none}
+    .privacy{margin-top:10px;padding:8px 12px;font-size:8pt;background:#F0F9FF!important;border:1px solid #BAE6FD;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .print-foot{margin-top:10px;border-top:1px solid #CBD5E1;padding-top:6px;font-size:7.6pt;color:#64748B;line-height:1.6}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <span class="site-mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6l11 4.4v9.2c0 6.4-4.4 10.6-11 12.8-6.6-2.2-11-6.4-11-12.8V10.4L20 6z" fill="none" stroke="#60A5FA" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 20l3.4 3.4L25.5 16" fill="none" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      AI Security Self-Check
+    </span>
+    <span class="site-sub">中小企業・スモールチーム向け／無料・登録不要</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">生成AIの社内利用チェック</p>
+      <h1>その生成AIの使い方、<br class="pc-br">社内ルールは<span class="hl">大丈夫</span>ですか？</h1>
+      <p class="hero-lead">
+        12の質問に答えるだけで、<strong>シャドーAI・情報漏えい・出力ミス</strong>の4つの観点から、
+        自社の「生成AIセキュリティ度」を0〜100点で診断します。所要2分・登録不要。回答はその場で消え、残りません。
+      </p>
+      <ul class="chips">
+        <li>全12問・約2分</li>
+        <li>4カテゴリ・100点満点</li>
+        <li>結果は印刷・PDF保存できる</li>
+        <li>サーバー送信なし</li>
+      </ul>
+      <div class="privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p><b>入力内容はブラウザ内のみで計算され、外部サーバーへの送信・保存は一切行いません。</b>Cookie・ローカル保存も使いません。回答はページを閉じると消えます。会社名や個人情報を入力する欄もありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="formSection">
+    <div class="progress-dock" id="progressDock">
+      <div class="wrap progress-inner">
+        <div class="progress-top">
+          <span class="progress-label">回答済み <span class="done" id="progressDone">0</span> / 12問</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="track" role="progressbar" aria-label="回答の進捗" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progressBar">
+          <div class="fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="quizRoot"></div>
+
+      <div class="submit-area">
+        <p class="submit-note" id="formStatus" role="status" aria-live="polite">全12問に回答すると、結果が表示されます。</p>
+        <div class="submit-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="showResultBtn">診断結果を見る</button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">回答をクリア</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="result-section" id="resultSection" hidden aria-labelledby="resultTitle">
+    <div class="wrap">
+
+      <div class="print-only report-head">
+        <p class="rt">生成AIセキュリティ セルフ診断レポート</p>
+        <p class="rm"><span id="reportDate">—</span>／総合スコア <b id="printScore">0</b>点（ランク <span id="printRank">—</span>）</p>
+        <p class="rb">AI Security Self-Check ／ web-craft-desk</p>
+      </div>
+
+      <div class="result-head">
+        <p class="eyebrow">診断結果</p>
+        <h2 id="resultTitle" tabindex="-1">あなたの会社の生成AIセキュリティ度</h2>
+        <p class="result-date" id="resultDate">—</p>
+      </div>
+
+      <div class="score-card" id="scoreCard">
+        <div class="score-top">
+          <span class="score-label">総合スコア</span>
+          <span class="rank-pill" id="rankPill"><span class="r" id="rankLetter">B</span><span id="rankTier">要注意</span></span>
+        </div>
+        <div class="score-value">
+          <span class="score-num" id="scoreNum">0</span>
+          <span class="score-max">/ 100点</span>
+        </div>
+        <p class="score-rankname" id="scoreRankName">ランクB（要注意）</p>
+        <p class="score-comment" id="scoreComment"></p>
+      </div>
+
+      <div class="weak-callout" id="weakCallout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p id="weakText"></p>
+      </div>
+
+      <div class="block">
+        <div class="block-title"><h3>カテゴリ別スコア</h3><span>各25点満点</span></div>
+        <p class="block-lead">どこが弱くて、どこが埋まっているかがひと目で分かります。</p>
+        <div class="bars" id="catBars"></div>
+      </div>
+
+      <div class="block">
+        <div class="block-title"><h3>優先改善アクション TOP3</h3><span>今日から着手</span></div>
+        <p class="block-lead">点数の低かった設問から、効果の大きい順に3つ選びました。</p>
+        <ol class="actions" id="actionList"></ol>
+      </div>
+
+      <section class="cta" id="ctaSection" aria-labelledby="ctaTitle">
+        <p class="cta-eyebrow">次の一歩</p>
+        <h2 id="ctaTitle">今すぐ社内ガイドラインを整備する</h2>
+        <p class="cta-lead">
+          この診断で見つかった不足は、ほとんどが<strong>「決めて、1枚に書いて、配る」</strong>で埋まります。
+          ガイドラインのひな形と、運用を続けるためのチェックリスト・台帳をセットにした
+          「生成AI 社内利用ガイドライン＆運用キット」にまとめています。
+        </p>
+        <div class="kit-grid">
+          <div class="kit-item">
+            <h3>ガイドラインひな形</h3>
+            <p>全10条。3段階の機密区分とNG／OKの入力例つき。自社名を入れるだけで使えます。</p>
+          </div>
+          <div class="kit-item">
+            <h3>導入・運用チェックリスト</h3>
+            <p>Excel 18項目。ステータスを選ぶと達成率と未対応数が自動で集計されます。</p>
+          </div>
+          <div class="kit-item">
+            <h3>管理台帳・記録シート</h3>
+            <p>AIサービス台帳とインシデント対応記録。学習設定の確認日と事故対応を残せます。</p>
+          </div>
+        </div>
+        <h3 class="qs-title">導入チェックリスト：まず着手する6項目</h3>
+        <ol class="qs">
+          <li>業務で使ってよいAIツールを決めて、1枚にまとめて全員に配る</li>
+          <li>「入力してはいけない情報」を3段階（公開OK／社内限定／入力厳禁）で決める</li>
+          <li>個人情報の伏せ字ルールと、NG例・OK例を1枚にする</li>
+          <li>学習オプトアウト設定を確認し、アカウント台帳に確認日ごと記録する</li>
+          <li>誤入力時の報告先と、記録する項目（いつ・誰が・何を・どこに）を決める</li>
+          <li>社外に出す文章・数値・コードは「作成者以外が1回確認」をルールにする</li>
+        </ol>
+        <div class="cta-actions" id="ctaActions"></div>
+        <p class="cta-note" id="ctaNote">本診断の結果は、そのまま社内共有用の資料として印刷できます。まずは結果を持ち寄って、上の6項目のうち1つを今日決めるところから始めてください。</p>
+      </section>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-line" id="printBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          診断結果をPDFで保存 / 印刷する
+        </button>
+        <button type="button" class="btn btn-ghost" id="reviseBtn">回答を見直す</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">もう一度診断する</button>
+      </div>
+
+      <div class="print-only print-foot">
+        本診断は、総務省・経済産業省「AI事業者ガイドライン」やIPAの公開資料を踏まえた一般的な実務チェックです。特定の法令・業界規制への適合や法的助言を保証するものではありません。入力内容はブラウザ内のみで計算され、外部サーバーへの送信・保存は一切行いません。© web-craft-desk
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap about-box">
+      <h2>この診断について</h2>
+      <p>
+        従業員1〜30名の中小企業・スモールチーム・個人事業主の方を想定し、生成AIを業務で使うときに見落としやすい4領域
+        （ルール／情報保護／アカウント管理／出力の確認）を、各3問・各25点で確認します。
+        配点は「文書化されているか」「運用まで決まっているか」を重く見ています。
+        診断結果はブラウザ内の計算だけで作られ、外部への送信・保存は行いません。
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <span class="foot-brand">AI Security Self-Check</span>
+      <small>企画・制作：web-craft-desk</small>
+    </div>
+    <p style="max-width:38em;margin:0">
+      本診断は公開情報（総務省・経済産業省「AI事業者ガイドライン」、IPAの情報セキュリティ関連資料等）を踏まえた一般的な実務チェックです。特定の法令・業界規制への適合性や法的助言を保証するものではありません。
+    </p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:900px;margin:24px auto;padding:16px 24px;border:1px solid #E2E8F0;border-radius:12px;font-family:sans-serif;color:#334155">
+    この診断ツールは、ブラウザのJavaScriptを有効にすると利用できます。
+  </div>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================================
+     販売ページURL（note / BOOTH）
+     ↓ ここにURLを入れると、結果画面に「キットの詳細を見る」ボタンが出ます。
+        空のままなら、キット概要と導入チェックリストだけを表示します。
+     ===================================================================== */
+  const KIT_URL = '';                 // 例: 'https://note.com/xxxx/n/yyyy'
+  const KIT_PRICE = '¥2,980（税込・初期モニター価格）';
+
+  /* =====================================================================
+     診断データ（仕様書 self-diagnosis-app-spec.md 準拠）
+     ===================================================================== */
+  /* ===== scoring core start ===== */
+  const CATEGORIES = [
+    { key:'A', title:'ルール・シャドーAI対策', short:'ルール・シャドーAI',
+      desc:'使ってよいツールと業務範囲が決まっているか' },
+    { key:'B', title:'機密情報・個人情報の保護', short:'情報保護',
+      desc:'入力してはいけない情報と、匿名化のルール' },
+    { key:'C', title:'ツール設定・アカウント管理', short:'設定・アカウント',
+      desc:'学習設定・退職時の停止・誤入力時の初動' },
+    { key:'D', title:'出力物の確認・品質管理', short:'出力の確認',
+      desc:'人の確認・著作権・取引先への説明' }
+  ];
+
+  const QUESTIONS = [
+    /* ---- A ---- */
+    {
+      id:'q1', cat:'A', name:'許可ツールの指定',
+      text:'業務で使用してよい生成AIツール（ChatGPT / Claude / Gemini など）を、会社として決めていますか？',
+      options:[
+        { label:'対象ツールを明確に指定し、社内に周知している', score:8 },
+        { label:'口頭や暗黙の了解はあるが、文書にはなっていない', score:4 },
+        { label:'決まっておらず、各自の判断に任せている', score:0 }
+      ],
+      action:{
+        low:'業務で使うAIツールを3つまでに絞り、「この3つ以外は業務利用しない」と1枚のメモにして全員に配る。',
+        mid:'いま「なんとなく許可」になっているツールを洗い出し、正式に許可するものを1枚の文書にして共有する。'
+      }
+    },
+    {
+      id:'q2', cat:'A', name:'無料版・個人アカウントの扱い',
+      text:'無料版や個人アカウントの生成AIを業務で使うことについて、ルールはありますか？',
+      options:[
+        { label:'原則禁止、または利用してよい条件を明文化している', score:8 },
+        { label:'注意喚起したことはあるが、ルールにはしていない', score:4 },
+        { label:'把握しておらず、実質野放しになっている', score:0 }
+      ],
+      action:{
+        low:'無料版・個人アカウントの業務利用を「原則禁止（例外は管理者の承認制）」と決め、禁止事項として明記する。',
+        mid:'「注意喚起」をルールに格上げし、無料版で入力してはいけない情報を1行だけ追記する。'
+      }
+    },
+    {
+      id:'q3', cat:'A', name:'利用ガイドラインの有無',
+      text:'社内で「どんな業務にAIを使ってよいか／NGか」のガイドラインはありますか？',
+      options:[
+        { label:'文書化されていて、いつでも見返せる状態にある', score:9 },
+        { label:'一部メモやチャットで共有した程度', score:4 },
+        { label:'ない', score:0 }
+      ],
+      action:{
+        low:'A4 1枚でよいので「使ってよい業務・NG業務」を文書化し、全員が見られる場所に置く。',
+        mid:'チャットやメモに散らばったルールを1つの文書にまとめ、最新版の置き場所を1か所に決める。'
+      }
+    },
+    /* ---- B ---- */
+    {
+      id:'q4', cat:'B', name:'個人情報の入力ルール',
+      text:'顧客名・住所・電話番号・メールアドレスなどの個人情報をAIに入力しないルールはありますか？',
+      options:[
+        { label:'入力禁止に加え、伏せ字（匿名化）のやり方まで周知している', score:9 },
+        { label:'気をつけるよう伝えているが、具体例はない', score:4 },
+        { label:'特に決めていない', score:0 }
+      ],
+      action:{
+        low:'個人情報は「入力禁止」と決め、氏名→「Aさん」、電話→「伏せ字」に置き換える具体例を1つ共有する。',
+        mid:'「気をつけて」を具体化し、氏名・会社名・連絡先の書き換え例を1枚にして配る。'
+      }
+    },
+    {
+      id:'q5', cat:'B', name:'未公開情報の機密区分',
+      text:'自社の未公開情報（見積書・契約書・財務数値・ソースコード・人事情報）の入力可否を決めていますか？',
+      options:[
+        { label:'3段階などの機密区分で、入力可否を定めている', score:8 },
+        { label:'感覚・担当者の判断で決めている', score:4 },
+        { label:'決めていない', score:0 }
+      ],
+      action:{
+        low:'情報を「公開OK／社内限定／入力厳禁」の3段階に分け、入力厳禁の例（契約書・人事情報など）を箇条書きにする。',
+        mid:'感覚で判断している情報を3段階に振り分け、迷ったときの判断基準を一文で決める。'
+      }
+    },
+    {
+      id:'q6', cat:'B', name:'漏えいリスクの具体例共有',
+      text:'社員がAIに入力した内容が外部に漏えいするリスクについて、具体例で共有したことはありますか？',
+      options:[
+        { label:'NG例・OK例をセットで共有している', score:8 },
+        { label:'危険だとは伝えているが、具体例はない', score:4 },
+        { label:'ない', score:0 }
+      ],
+      action:{
+        low:'自社の実務に近いNG例を3つ（顧客リストの貼り付け・契約書の全文・社員名簿）選び、OK例とセットで共有する。',
+        mid:'危険性の説明に、実際の業務に即したNG例・OK例を1つずつ足して共有する。'
+      }
+    },
+    /* ---- C ---- */
+    {
+      id:'q7', cat:'C', name:'学習オプトアウトの確認',
+      text:'使用している生成AIの「モデル学習への利用（オプトアウト／データコントロール）」設定を確認していますか？',
+      options:[
+        { label:'法人プランの契約、またはオプトアウト設定済みであることを確認している', score:9 },
+        { label:'一部の人は設定していると思うが、全社的には確認していない', score:4 },
+        { label:'確認しておらず、設定方法も分からない', score:0 }
+      ],
+      action:{
+        low:'利用中のAIの設定画面で「モデル学習に使わせない」を確認し、契約プランと確認日を台帳に1行残す。',
+        mid:'利用中の全アカウントの学習設定を一覧化し、未設定の人を洗い出して設定してもらう。'
+      }
+    },
+    {
+      id:'q8', cat:'C', name:'退職・異動時の停止手順',
+      text:'退職者・異動者が出たときに、業務で使っていたAIアカウントや共有データの利用を止める手順はありますか？',
+      options:[
+        { label:'管理台帳と停止手順がある', score:8 },
+        { label:'その場で思い出して対応している', score:4 },
+        { label:'特に決めていない', score:0 }
+      ],
+      action:{
+        low:'AIアカウントの一覧（サービス・契約者・管理者）を作り、退職時の停止手順を3行で決める。',
+        mid:'退職・異動のチェック項目に「AIアカウントの停止と共有データの削除」を1行足す。'
+      }
+    },
+    {
+      id:'q9', cat:'C', name:'誤入力時の初動',
+      text:'誤って機密情報をAIに入力してしまった場合の、報告先・初動手順は決まっていますか？',
+      options:[
+        { label:'連絡先と記録フォーマットが決まっている', score:8 },
+        { label:'何かあれば上司に言う程度', score:4 },
+        { label:'決まっていない', score:0 }
+      ],
+      action:{
+        low:'誤入力時の報告先を1つ決め、「いつ・誰が・何を・どこに入れたか」を残す記録フォーマットを作る。',
+        mid:'「上司に報告」を、報告先・報告期限・記録する項目まで具体化する。'
+      }
+    },
+    /* ---- D ---- */
+    {
+      id:'q10', cat:'D', name:'人による二重チェック',
+      text:'AIが出力した文章や数値・ソースコードを、そのまま顧客や社外に出さず人が確認するルールはありますか？',
+      options:[
+        { label:'事実確認・二重チェックを徹底している', score:9 },
+        { label:'担当者の判断で目を通している', score:4 },
+        { label:'そのまま使ってしまうことがある', score:0 }
+      ],
+      action:{
+        low:'社外に出す文章・数値・コードは「作成者以外が1回確認する」とルール化し、確認した記録を残す。',
+        mid:'担当者まかせの目視を、確認項目（数字・固有名詞・出典）を決めたチェックに変える。'
+      }
+    },
+    {
+      id:'q11', cat:'D', name:'著作権・商用利用の確認',
+      text:'AIが生成した文章・画像・コードに関する著作権や商用利用の注意点を確認していますか？',
+      options:[
+        { label:'基本的な注意点（既存著作物との類似確認など）を共有している', score:8 },
+        { label:'あまり意識していない', score:4 },
+        { label:'確認していない', score:0 }
+      ],
+      action:{
+        low:'生成物の著作権・商用利用の基本ルール（既存著作物に似ていないかの確認、第三者の素材を使わない）を1枚で共有する。',
+        mid:'注意点を「公開前チェック3項目」にして、納品前の手順に組み込む。'
+      }
+    },
+    {
+      id:'q12', cat:'D', name:'取引先への説明準備',
+      text:'取引先や顧客に対して、AI活用方針や情報管理について質問された際に説明できる状態ですか？',
+      options:[
+        { label:'社内ガイドラインをもとに、すぐ説明できる', score:8 },
+        { label:'口頭なら答えられるが、資料はない', score:4 },
+        { label:'説明できる状態にない', score:0 }
+      ],
+      action:{
+        low:'ガイドラインの要約1枚（AI利用方針・情報管理・責任者）を用意し、取引先に説明できる状態にする。',
+        mid:'口頭で答えている内容を1枚の資料にまとめ、いつでも渡せる場所に置く。'
+      }
+    }
+  ];
+
+  const RANKS = [
+    { key:'A', min:85, tier:'良好',       color:'#16A34A',
+      comment:'基本は整っています。ここまでできていれば大きな事故は起きにくい状態です。定期見直しと、アカウント台帳の運用を続けてください。' },
+    { key:'B', min:60, tier:'要注意',     color:'#2563EB',
+      comment:'一部はルール化できていますが、抜け漏れが残っています。とくにシャドーAI（無料版・個人アカウント）と学習設定は、事故につながりやすい穴です。' },
+    { key:'C', min:35, tier:'高リスク',   color:'#D97706',
+      comment:'現場任せの状態が多く、情報漏えいや取引先トラブルの火種があります。まずは「入力禁止情報」と「人の確認」の2点だけでも今日決めてください。' },
+    { key:'D', min:0,  tier:'緊急対策推奨', color:'#DC2626',
+      comment:'ルール未整備の状態です。AIの利用を止める必要はありませんが、最小限の利用ルールを今すぐ敷いてください。放置するほど、あとで戻せない事故の確率が上がります。' }
+  ];
+
+  var MAX_TOTAL = QUESTIONS.reduce(function(sum, q){
+    return sum + Math.max.apply(null, q.options.map(function(o){ return o.score; }));
+  }, 0);
+
+  function round1(n){ return Math.round(n * 10) / 10; }
+
+  function rankFor(total){
+    for (var i = 0; i < RANKS.length; i++){
+      if (total >= RANKS[i].min) return RANKS[i];
+    }
+    return RANKS[RANKS.length - 1];
+  }
+
+  /* answers: { q1: 0..2, ... } → 診断結果オブジェクト */
+  function computeResult(answers){
+    var perQuestion = QUESTIONS.map(function(q, qi){
+      var idx = (answers && answers[q.id] != null) ? answers[q.id] : null;
+      var max = Math.max.apply(null, q.options.map(function(o){ return o.score; }));
+      var pts = (idx == null) ? 0 : q.options[idx].score;
+      return { q:q, qi:qi, idx:idx, pts:pts, max:max, ratio: pts / max };
+    });
+
+    var total = perQuestion.reduce(function(s, r){ return s + r.pts; }, 0);
+
+    var cats = CATEGORIES.map(function(c){
+      var rows = perQuestion.filter(function(r){ return r.q.cat === c.key; });
+      var pts = rows.reduce(function(s, r){ return s + r.pts; }, 0);
+      var max = rows.reduce(function(s, r){ return s + r.max; }, 0);
+      return { key:c.key, title:c.title, short:c.short, pts:pts, max:max, pct: max ? (pts / max) * 100 : 0, rows:rows };
+    });
+
+    /* 優先アクション：達成率が低い順 → 素点が低い順 → 配点が大きい順 */
+    var priorities = perQuestion.slice().sort(function(a, b){
+      if (a.ratio !== b.ratio) return a.ratio - b.ratio;
+      if (a.pts !== b.pts) return a.pts - b.pts;
+      if (a.max !== b.max) return b.max - a.max;
+      return a.qi - b.qi;
+    }).slice(0, 3);
+
+    var weakest = cats.slice().sort(function(a, b){
+      if (a.pct !== b.pct) return a.pct - b.pct;
+      return 0;
+    })[0];
+
+    /* 弱点カテゴリ内で最も弱い設問（同点なら配点が大きい方） */
+    var weakestQuestion = weakest.rows.slice().sort(function(a, b){
+      if (a.ratio !== b.ratio) return a.ratio - b.ratio;
+      return b.max - a.max;
+    })[0];
+
+    return {
+      total: total,
+      maxTotal: MAX_TOTAL,
+      rank: rankFor(total),
+      cats: cats,
+      priorities: priorities,
+      weakest: weakest,
+      weakestQuestion: weakestQuestion
+    };
+  }
+  /* ===== scoring core end ===== */
+
+  /* =====================================================================
+     DOM
+     ===================================================================== */
+  var quizRoot   = document.getElementById('quizRoot');
+  var formSection= document.getElementById('formSection');
+  var resultSec  = document.getElementById('resultSection');
+  var progressDone = document.getElementById('progressDone');
+  var progressPct  = document.getElementById('progressPct');
+  var progressBar  = document.getElementById('progressBar');
+  var progressFill = document.getElementById('progressFill');
+  var formStatus   = document.getElementById('formStatus');
+  var showResultBtn= document.getElementById('showResultBtn');
+  var clearBtn     = document.getElementById('clearBtn');
+  var TOTAL_Q = QUESTIONS.length;
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(ch){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch];
+    });
+  }
+
+  function catOf(key){
+    for (var i = 0; i < CATEGORIES.length; i++){ if (CATEGORIES[i].key === key) return CATEGORIES[i]; }
+    return null;
+  }
+
+  function renderQuiz(){
+    var html = '';
+    CATEGORIES.forEach(function(cat){
+      var rows = QUESTIONS.filter(function(q){ return q.cat === cat.key; });
+      html += '<section class="cat" aria-labelledby="cat-title-' + cat.key + '">' +
+        '<div class="cat-head">' +
+          '<span class="cat-badge" aria-hidden="true">' + cat.key + '</span>' +
+          '<div>' +
+            '<h2 id="cat-title-' + cat.key + '">' + esc(cat.title) + '</h2>' +
+            '<p class="cat-desc">' + esc(cat.desc) + '</p>' +
+          '</div>' +
+          '<span class="cat-points">25点満点</span>' +
+        '</div>';
+      rows.forEach(function(q){
+        var num = QUESTIONS.indexOf(q) + 1;
+        html += '<fieldset class="q" id="f-' + q.id + '" data-qid="' + q.id + '">' +
+          '<legend><span class="q-num">Q' + num + '</span>' + esc(q.text) + '</legend>' +
+          '<div class="opts">';
+        q.options.forEach(function(o, i){
+          html += '<label class="opt" for="' + q.id + '-' + i + '">' +
+            '<input type="radio" id="' + q.id + '-' + i + '" name="' + q.id + '" value="' + i + '">' +
+            '<span class="dot" aria-hidden="true"></span>' +
+            '<span class="opt-text">' + esc(o.label) + '</span>' +
+          '</label>';
+        });
+        html += '</div><p class="q-error">この質問に回答してください。</p></fieldset>';
+      });
+      html += '</section>';
+    });
+    quizRoot.innerHTML = html;
+  }
+
+  function answeredCount(){
+    return QUESTIONS.filter(function(q){
+      return quizRoot.querySelector('input[name="' + q.id + '"]:checked');
+    }).length;
+  }
+
+  function updateProgress(){
+    var n = answeredCount();
+    var pct = Math.round((n / TOTAL_Q) * 100);
+    progressDone.textContent = String(n);
+    progressPct.textContent = pct + '%';
+    progressFill.style.width = pct + '%';
+    progressBar.setAttribute('aria-valuenow', String(n));
+    if (n === TOTAL_Q){
+      formStatus.textContent = '12問すべて回答済みです。結果を見てみましょう。';
+      formStatus.classList.remove('is-error');
+    } else {
+      formStatus.textContent = '全12問に回答すると、結果が表示されます。';
+      formStatus.classList.remove('is-error');
+    }
+  }
+
+  function clearCheckedClass(input){
+    var fs = input.closest('fieldset.q');
+    if (!fs) return;
+    var labels = fs.querySelectorAll('.opt');
+    for (var i = 0; i < labels.length; i++){
+      var inp = labels[i].querySelector('input');
+      labels[i].classList.toggle('is-checked', !!(inp && inp.checked));
+    }
+    if (input.checked) fs.classList.remove('is-missing');
+  }
+
+  quizRoot.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || t.type !== 'radio') return;
+    clearCheckedClass(t);
+    updateProgress();
+  });
+
+  function collectAnswers(){
+    var answers = {};
+    QUESTIONS.forEach(function(q){
+      var el = quizRoot.querySelector('input[name="' + q.id + '"]:checked');
+      answers[q.id] = el ? Number(el.value) : null;
+    });
+    return answers;
+  }
+
+  function firstUnanswered(){
+    for (var i = 0; i < QUESTIONS.length; i++){
+      var q = QUESTIONS[i];
+      if (!quizRoot.querySelector('input[name="' + q.id + '"]:checked')) return q;
+    }
+    return null;
+  }
+
+  function barClass(pct){
+    if (pct >= 85) return 'g';
+    if (pct >= 60) return 'b';
+    if (pct >= 35) return 'a';
+    return 'r';
+  }
+
+  function renderResult(res){
+    var rank = res.rank;
+    document.getElementById('scoreNum').textContent = String(res.total);
+    document.getElementById('printScore').textContent = String(res.total);
+    document.getElementById('printRank').textContent = rank.key;
+    document.getElementById('rankLetter').textContent = rank.key;
+    document.getElementById('rankTier').textContent = rank.tier;
+    document.getElementById('scoreRankName').textContent = 'ランク' + rank.key + '（' + rank.tier + '）';
+    document.getElementById('scoreComment').textContent = rank.comment;
+
+    var pill = document.getElementById('rankPill');
+    pill.style.background = rank.color;
+
+    var today = new Date();
+    var dateStr = today.getFullYear() + '年' + (today.getMonth() + 1) + '月' + today.getDate() + '日';
+    document.getElementById('resultDate').textContent = '診断日：' + dateStr + ' ／ 全12問の回答にもとづく結果です';
+    document.getElementById('reportDate').textContent = '診断日：' + dateStr;
+
+    /* カテゴリバー */
+    var bars = '';
+    res.cats.forEach(function(c){
+      var pct = Math.round(c.pct);
+      bars += '<div class="bar">' +
+        '<span class="bar-name"><span class="k">' + c.key + '</span>' + esc(c.title) + '</span>' +
+        '<span class="bar-val"><b>' + c.pts + '</b> / ' + c.max + '点（' + pct + '%）</span>' +
+        '<div class="bar-track"><div class="bar-fill ' + barClass(c.pct) + '" style="width:' + pct + '%"></div></div>' +
+      '</div>';
+    });
+    document.getElementById('catBars').innerHTML = bars;
+
+    /* 弱点カテゴリ */
+    var wq = res.weakestQuestion;
+    var wpct = Math.round(res.weakest.pct);
+    document.getElementById('weakText').innerHTML =
+      '最も弱い領域は<b>カテゴリ' + res.weakest.key + '：' + esc(res.weakest.title) + '（' + wpct + '%）</b>。' +
+      'まずは「' + esc(wq.q.name) + '」から着手しましょう。<span class="weak-do">' +
+      esc(wq.pts > 0 ? wq.q.action.mid : wq.q.action.low) + '</span>';
+
+    /* TOP3 */
+    var acts = '';
+    res.priorities.forEach(function(r, i){
+      var label = r.pts > 0 ? r.q.action.mid : r.q.action.low;
+      acts += '<li class="action">' +
+        '<div class="action-head">' +
+          '<span class="action-no">' + (i + 1) + '</span>' +
+          '<span class="action-cat">カテゴリ' + r.q.cat + '</span>' +
+          '<span class="action-name">' + esc(r.q.name) + '</span>' +
+          '<span class="action-pts">' + r.pts + ' / ' + r.max + '点</span>' +
+        '</div>' +
+        '<p class="action-do"><b>今日やること：</b>' + esc(label) + '</p>' +
+      '</li>';
+    });
+    document.getElementById('actionList').innerHTML = acts;
+
+    /* CTA：URLが入っていればボタン、なければ概要＋チェックリストのみ */
+    var ctaActions = document.getElementById('ctaActions');
+    if (KIT_URL){
+      ctaActions.innerHTML = '<a class="btn btn-primary" href="' + esc(KIT_URL) + '" target="_blank" rel="noopener noreferrer">' +
+        'キットの詳細を見る（' + esc(KIT_PRICE) + '）</a>';
+      document.getElementById('ctaNote').textContent =
+        'キットはガイドラインひな形（Markdown）とExcel（3シート）のダウンロード形式です。' + KIT_PRICE + '。';
+    } else {
+      ctaActions.innerHTML = '';
+    }
+  }
+
+  function showResult(){
+    var missing = firstUnanswered();
+    if (missing){
+      var fs = document.getElementById('f-' + missing.id);
+      var allFs = quizRoot.querySelectorAll('fieldset.q');
+      for (var i = 0; i < allFs.length; i++) allFs[i].classList.remove('is-missing');
+      if (fs){
+        fs.classList.add('is-missing');
+        fs.scrollIntoView({ behavior:'smooth', block:'center' });
+        var first = fs.querySelector('input[type="radio"]');
+        if (first) first.focus({ preventScroll:true });
+      }
+      formStatus.textContent = '未回答の質問があります。ハイライトした質問に回答してください。';
+      formStatus.classList.add('is-error');
+      return;
+    }
+
+    var answers = collectAnswers();
+    var res = computeResult(answers);
+    renderResult(res);
+
+    formSection.hidden = true;
+    resultSec.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    var title = document.getElementById('resultTitle');
+    if (title) title.focus({ preventScroll: true });
+  }
+
+  showResultBtn.addEventListener('click', showResult);
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    quizRoot.querySelectorAll('input[type="radio"]').forEach(function(inp){ inp.checked = false; });
+    quizRoot.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('is-checked'); });
+    quizRoot.querySelectorAll('fieldset.q').forEach(function(f){ f.classList.remove('is-missing'); });
+    updateProgress();
+    formStatus.textContent = '回答をクリアしました。全12問に回答すると、結果が表示されます。';
+    formStatus.classList.remove('is-error');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){
+    window.print();
+  });
+
+  function backToForm(){
+    resultSec.hidden = true;
+    formSection.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  document.getElementById('reviseBtn').addEventListener('click', backToForm);
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    quizRoot.querySelectorAll('input[type="radio"]').forEach(function(inp){ inp.checked = false; });
+    quizRoot.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('is-checked'); });
+    quizRoot.querySelectorAll('fieldset.q').forEach(function(f){ f.classList.remove('is-missing'); });
+    updateProgress();
+    formStatus.textContent = '全12問に回答すると、結果が表示されます。';
+    formStatus.classList.remove('is-error');
+    backToForm();
+  });
+
+  /* =====================================================================
+     初期化
+     ===================================================================== */
+  renderQuiz();
+  updateProgress();
+
+  /* テスト用（外部から採点ロジックを確認できるようにする） */
+  window.__AISC = { QUESTIONS: QUESTIONS, CATEGORIES: CATEGORIES, RANKS: RANKS, computeResult: computeResult };
+})();
+</script>
+</body>
+</html>
