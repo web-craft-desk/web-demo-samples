@@ -1059,7 +1059,8 @@
 
     formSection.hidden = true;
     resultSec.hidden = false;
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    var y = resultSec.getBoundingClientRect().top + window.pageYOffset - 10;
+    window.scrollTo({ top: y, behavior: 'auto' });
     var title = document.getElementById('resultTitle');
     if (title) title.focus({ preventScroll: true });
   }
@@ -1083,7 +1084,8 @@
   function backToForm(){
     resultSec.hidden = true;
     formSection.hidden = false;
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    var y = formSection.getBoundingClientRect().top + window.pageYOffset - 10;
+    window.scrollTo({ top: y, behavior: 'auto' });
   }
   document.getElementById('reviseBtn').addEventListener('click', backToForm);
 
