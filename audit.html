@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webサイト無料簡易診断（30秒・7問）｜スマホ対応・SEO・AI検索を100点で採点</title>
+<meta name="description" content="URLを入れて7つの質問に答えるだけ。スマホ対応・SEO基礎・AI検索（ChatGPT/Gemini）・問い合わせ導線を100点満点で採点し、直す順番を優先度A/B/Cで表示します。登録不要・入力内容はブラウザ内だけで計算。">
+<meta name="theme-color" content="#0B1B23">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230B1B23'/%3E%3Cpath d='M11 27V13h5.2c4 0 6.4 2.6 6.4 6.9S20.2 27 16.2 27H11z' fill='none' stroke='%232DD4A7' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='15' r='3' fill='%23F4B942'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0B1B23;
+    --ink-2:#1B3138;
+    --body:#3B4F56;
+    --muted:#6B7C82;
+    --line:#E4DFD4;
+    --line-2:#CFC8B9;
+    --paper:#FBF9F4;
+    --card:#FFFFFF;
+    --teal:#0E7C6B;
+    --teal-dark:#0A5F52;
+    --mint:#2DD4A7;
+    --mint-soft:#E7F8F2;
+    --gold:#C98A12;
+    --gold-soft:#FCF3DC;
+    --red:#B23A2B;
+    --red-soft:#FBEBE8;
+    --r:16px;
+    --shadow:0 1px 2px rgba(11,27,35,.05),0 18px 40px -28px rgba(11,27,35,.55);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--body);
+    font-family:var(--font);font-size:16px;line-height:1.8;letter-spacing:.01em;
+    font-feature-settings:"palt" 1;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,p,li,dl,dt,dd,figure,blockquote{margin:0;overflow-wrap:break-word}
+  ul,ol{margin:0;padding:0;list-style:none}
+  a{color:var(--teal-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font-family:inherit}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:30;
+    background:rgba(251,249,244,.88);
+    backdrop-filter:saturate(160%) blur(10px);
+    border-bottom:1px solid rgba(228,223,212,.9);
+  }
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:15px;letter-spacing:.02em}
+  .brand-mark{
+    width:26px;height:26px;border-radius:8px;background:var(--ink);color:var(--mint);
+    display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;
+  }
+  .brand small{font-weight:500;color:var(--muted);font-size:12px;letter-spacing:0}
+  .head-cta{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--ink);color:#fff;font-size:13px;font-weight:700;
+    padding:9px 16px;border-radius:999px;white-space:nowrap;
+  }
+  .head-cta:hover{text-decoration:none;background:var(--teal-dark)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:44px 0 8px}
+  .sp-br{display:none}
+  @media (max-width:520px){.sp-br{display:inline}}
+  .hero::before{
+    content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(45,212,167,.18),rgba(45,212,167,0) 65%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal-dark);
+    background:var(--mint-soft);border:1px solid #C9EEE3;border-radius:999px;padding:5px 12px;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+  h1{
+    margin-top:16px;color:var(--ink);
+    font-size:clamp(26px,6.2vw,44px);line-height:1.35;letter-spacing:-.01em;font-weight:800;
+  }
+  h1 mark{
+    background:linear-gradient(transparent 62%,#BFF0E1 62%);color:inherit;
+    padding:0 2px;font-weight:800;
+  }
+  .lead{margin-top:16px;max-width:640px;font-size:15.5px;color:var(--body)}
+  .lead strong{color:var(--ink)}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .hb{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:600;color:var(--ink-2);
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px;
+  }
+  .hb svg{flex:none}
+  .hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:0;border-radius:12px;cursor:pointer;font-weight:700;
+    padding:15px 26px;font-size:15.5px;line-height:1.2;
+    transition:transform .12s ease,background .15s ease,box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{
+    background:var(--teal);color:#fff;
+    box-shadow:0 10px 22px -12px rgba(14,124,107,.85);
+  }
+  .btn-primary:hover{background:var(--teal-dark);text-decoration:none}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line-2)}
+  .btn-ghost:hover{background:#fff;border-color:var(--ink);text-decoration:none}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .hero-note{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+  /* ---------- diagnostic card ---------- */
+  .diag{padding:30px 0 10px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);
+  }
+  .diag-card{padding:26px 24px 22px}
+  .steps{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .step{
+    display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted);
+  }
+  .step b{
+    width:22px;height:22px;border-radius:50%;background:#F1EEE6;color:var(--muted);
+    display:grid;place-items:center;font-size:11.5px;
+  }
+  .step.on{color:var(--ink)}
+  .step.on b{background:var(--ink);color:#fff}
+  .step-sep{flex:1;min-width:12px;height:1px;background:var(--line);max-width:40px}
+  .field-label{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .field-label span{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:6px}
+  .url-row{display:flex;gap:10px;flex-wrap:wrap}
+  .url-input{
+    flex:1 1 260px;min-width:0;
+    font-family:inherit;font-size:16px;color:var(--ink);
+    padding:13px 14px;border:1px solid var(--line-2);border-radius:10px;background:#fff;
+  }
+  .url-input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .url-input::placeholder{color:#A9B4B8}
+  .url-check{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    background:var(--ink);color:#fff;border:0;border-radius:10px;
+    padding:13px 18px;font-size:14px;font-weight:700;cursor:pointer;
+  }
+  .url-check:hover{background:var(--teal-dark)}
+  .hint{margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .findings{margin-top:14px;display:none}
+  .findings.show{display:block}
+  .findings-head{
+    display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+    padding-bottom:8px;border-bottom:1px dashed var(--line);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+    border-radius:6px;padding:4px 9px;border:1px solid transparent;
+  }
+  .chip.ok{background:var(--mint-soft);color:#0B6B58;border-color:#C9EEE3}
+  .chip.warn{background:var(--gold-soft);color:#8A5B00;border-color:#F0DCA8}
+  .chip.risk{background:var(--red-soft);color:#8E2C20;border-color:#F2CEC7}
+  .chip.note{background:#F4F1EA;color:#4C5B60;border-color:#E4DFD4}
+  .url-error{margin-top:10px;font-size:13px;color:var(--red);font-weight:600;display:none}
+  .url-error.show{display:block}
+
+  .q-list{margin-top:26px;display:grid;gap:14px}
+  .q{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:#FFFDF9;transition:border-color .15s ease,background .15s ease}
+  .q.answered{border-color:#BFE7DB;background:#FCFEFD}
+  .q-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .q-num{
+    font-size:11.5px;font-weight:800;color:#fff;background:var(--ink);
+    border-radius:5px;padding:2px 7px;letter-spacing:.02em;
+  }
+  .q-cat{font-size:11.5px;font-weight:700;color:var(--teal-dark);background:var(--mint-soft);border-radius:999px;padding:2px 9px}
+  .q-text{font-size:14.5px;color:var(--ink-2);font-weight:600;line-height:1.7}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px;max-width:420px}
+  .seg button{
+    appearance:none;background:#fff;border:1px solid var(--line-2);color:var(--body);
+    border-radius:9px;padding:9px 4px;font-size:13.5px;font-weight:700;cursor:pointer;
+    transition:all .13s ease;
+  }
+  .seg button:hover{border-color:var(--ink);color:var(--ink)}
+  .seg button[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .seg button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+  .submit-row .btn-primary{padding:16px 30px;font-size:16px}
+  .sample-btn{
+    background:none;border:0;color:var(--teal-dark);font-size:13px;font-weight:700;
+    text-decoration:underline;cursor:pointer;padding:6px 2px;
+  }
+  .form-msg{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--red);display:none}
+  .form-msg.show{display:block}
+
+  /* ---------- result ---------- */
+  .result{margin-top:26px;padding:0;overflow:hidden;display:none}
+  .result.show{display:block;animation:rise .35s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .res-top{
+    background:var(--ink);color:#fff;padding:26px 24px;
+    display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+  }
+  .ring{position:relative;width:124px;height:124px;flex:none}
+  .ring svg{display:block;width:124px;height:124px;transform:rotate(-90deg)}
+  .ring .bg{fill:none;stroke:rgba(255,255,255,.16);stroke-width:9}
+  .ring .fg{fill:none;stroke:var(--mint);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+  .ring-num{
+    position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1;
+  }
+  .ring-num b{font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .ring-num span{display:block;font-size:10.5px;color:rgba(255,255,255,.62);letter-spacing:.12em;margin-top:3px}
+  .res-headline{min-width:0}
+  .res-grade{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:4px 12px;background:rgba(45,212,167,.16);color:var(--mint)}
+  .res-title{font-size:clamp(17px,3.6vw,21px);font-weight:800;color:#fff;line-height:1.45;margin-top:9px}
+  .res-url{margin-top:8px;font-size:12px;color:rgba(255,255,255,.6);word-break:break-all}
+
+  .res-body{padding:24px}
+  .res-sec + .res-sec{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+  .res-sec h3{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+  .res-sec h3 em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0}
+
+  .cats{display:grid;gap:11px;margin-top:14px}
+  .cat{display:grid;grid-template-columns:112px 1fr 46px;gap:10px;align-items:center;font-size:12.5px}
+  .cat-name{color:var(--ink-2);font-weight:700}
+  .bar{height:8px;border-radius:99px;background:#EFEBE2;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--teal);width:0;transition:width .7s ease}
+  .cat-val{text-align:right;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+
+  .issues{display:grid;gap:10px;margin-top:14px}
+  .issue{
+    display:grid;grid-template-columns:auto 1fr;gap:11px;
+    border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:#fff;
+  }
+  .sev{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+  .sev.s3{background:var(--red-soft);color:#8E2C20}
+  .sev.s2{background:var(--gold-soft);color:#8A5B00}
+  .sev.s1{background:#F0F3F4;color:#5C6E74}
+  .issue-t{font-size:14px;font-weight:700;color:var(--ink);line-height:1.55}
+  .issue-w{font-size:12.5px;color:var(--body);margin-top:3px}
+
+  .acts{display:grid;gap:14px;margin-top:14px}
+  .act-group{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .act-head{
+    display:flex;align-items:center;gap:9px;padding:10px 14px;background:#FAF7F0;
+    font-size:12.5px;font-weight:800;color:var(--ink);
+  }
+  .pill{font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 7px;letter-spacing:.04em;color:#fff}
+  .pill.A{background:#B23A2B}
+  .pill.B{background:#C98A12}
+  .pill.C{background:#2F5560}
+  .act-list{display:grid}
+  .act{
+    display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;
+    padding:12px 14px;border-top:1px solid #F1EDE4;font-size:13px;
+  }
+  .act:first-child{border-top:0}
+  .act-t{font-weight:700;color:var(--ink-2);line-height:1.6}
+  .act-d{font-size:12px;color:var(--muted);margin-top:2px}
+  .act-meta{text-align:right;font-size:11px;color:var(--muted);white-space:nowrap;line-height:1.6}
+  .act-meta b{display:block;color:var(--ink-2);font-size:11.5px}
+
+  .cta-box{
+    margin-top:24px;border-radius:14px;padding:20px;
+    background:linear-gradient(160deg,#F1FBF7,#E6F6F0);
+    border:1px solid #C9EEE3;
+  }
+  .cta-box h4{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.5}
+  .cta-box p{font-size:13px;margin-top:6px;color:var(--body)}
+  .cta-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .cta-acts .btn{padding:13px 20px;font-size:14px}
+  .res-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+  .tool{
+    background:#fff;border:1px solid var(--line-2);border-radius:9px;padding:9px 14px;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  }
+  .tool:hover{border-color:var(--ink)}
+  .res-disc{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.7}
+  .copy-panel{display:none;margin-top:12px}
+  .copy-panel.show{display:block}
+  .copy-panel textarea{
+    width:100%;min-height:158px;resize:vertical;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;line-height:1.7;color:var(--ink-2);
+    background:#FCFBF7;border:1px solid var(--line-2);border-radius:10px;padding:12px;
+    -webkit-user-select:text;user-select:text;
+  }
+  .copy-panel textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+
+  /* ---------- sales sections ---------- */
+  .band{padding:52px 0}
+  .band.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band h2{font-size:clamp(20px,4.4vw,27px);font-weight:800;color:var(--ink);line-height:1.45;letter-spacing:-.01em}
+  .band .sub{margin-top:10px;font-size:14.5px;color:var(--body);max-width:680px}
+  .price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .price-line b{font-size:clamp(28px,6vw,38px);font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .price-line span{font-size:13px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .item{
+    display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 13px;
+    font-size:13px;color:var(--ink-2);line-height:1.6;
+  }
+  .item svg{margin-top:3px;flex:none}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+  .plan.pick{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(14,124,107,.08)}
+  .plan-name{font-size:13px;font-weight:800;color:var(--teal-dark)}
+  .plan-price{font-size:19px;font-weight:800;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
+  .plan-price small{font-size:11px;font-weight:600;color:var(--muted)}
+  .plan ul{margin-top:9px;display:grid;gap:5px;font-size:12px;color:var(--body)}
+  .plan li{display:grid;grid-template-columns:auto 1fr;gap:6px}
+  .plan li::before{content:"・";color:var(--teal)}
+
+  .faq{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:4px 0}
+  summary{
+    cursor:pointer;list-style:none;padding:14px 26px 14px 0;position:relative;
+    font-size:14px;font-weight:700;color:var(--ink-2);
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:4px;top:12px;font-size:17px;color:var(--teal);font-weight:700;
+  }
+  details[open] summary::after{content:"−"}
+  details p{padding:0 0 16px;font-size:13.5px;color:var(--body)}
+
+  .foot{padding:34px 0 46px;border-top:1px solid var(--line);background:#fff}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+  .foot small{font-size:11.5px;color:var(--muted);line-height:1.75;display:block}
+  .foot .brand{font-size:12px}
+
+  @media (max-width:720px){
+    .hero{padding-top:30px}
+    .diag-card{padding:20px 16px 18px}
+    .res-top{grid-template-columns:1fr;gap:14px;padding:22px 18px;justify-items:start}
+    .ring{width:104px;height:104px}
+    .ring svg{width:104px;height:104px}
+    .ring-num b{font-size:29px}
+    .res-body{padding:18px 16px}
+    .cat{grid-template-columns:96px 1fr 40px;font-size:12px}
+    .grid2{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
+    .seg{max-width:none}
+    .act{grid-template-columns:1fr}
+    .act-meta{text-align:left;white-space:normal}
+    .cta-acts .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    body{background:#fff}
+    .site-head,.hero,.no-print,.diag-card{display:none!important}
+    .band,.foot{display:none!important}
+    .result{display:block!important;border:0;box-shadow:none;margin:0}
+    .res-top{background:#0B1B23!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .res-body{padding:12px 0}
+    .cta-box{display:none}
+    @page{margin:14mm}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand"><span class="brand-mark">w</span>web-craft-desk <small>／ Web簡易診断</small></div>
+    <a class="head-cta" href="#diagnose">無料で診断する</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><i></i>登録不要・30秒・スマホOK</p>
+      <h1>そのホームページ、<br><mark>スマホ</mark>と<mark>AI検索</mark>で<br class="sp-br">損していませんか？</h1>
+      <p class="lead">URLを入れて7つの質問に答えるだけ。<strong>100点満点のスコア</strong>と、<strong>直す順番</strong>が出ます。診断はブラウザの中だけで計算され、入力内容はどこにも送信されません。</p>
+      <div class="hero-badges">
+        <span class="hb"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>入力はURLだけ（任意）</span>
+        <span class="hb"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>個人情報の入力欄なし</span>
+        <span class="hb"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>営業電話はしません</span>
+      </div>
+      <div class="hero-acts">
+        <a class="btn btn-primary" href="#diagnose">診断をはじめる
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#report">有料レポートの中身を見る</a>
+      </div>
+      <p class="hero-note">※ 結果は目安です。売上・集客を保証するものではありません。</p>
+    </div>
+  </section>
+
+  <section class="diag" id="diagnose">
+    <div class="wrap">
+      <div class="card diag-card">
+        <div class="steps" aria-hidden="true">
+          <span class="step on" id="step1"><b>1</b>URLを入れる</span>
+          <span class="step-sep"></span>
+          <span class="step on" id="step2"><b>2</b>7つの質問</span>
+          <span class="step-sep"></span>
+          <span class="step" id="step3"><b>3</b>結果と順番</span>
+        </div>
+
+        <label class="field-label" for="siteUrl">あなたのサイトのURL<span>任意・なくても診断できます</span></label>
+        <div class="url-row">
+          <input class="url-input" id="siteUrl" type="text" inputmode="url" autocomplete="url"
+                 placeholder="example.co.jp" aria-describedby="urlHint">
+          <button class="url-check" type="button" id="checkUrl">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+            URLを判定
+          </button>
+        </div>
+        <p class="hint" id="urlHint">http:// は省略できます。URLから分かる範囲（SSL・ドメイン・URLの形）だけを自動で判定します。</p>
+        <div class="url-error" id="urlError" role="alert"></div>
+        <div class="findings" id="findings">
+          <div class="findings-head">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            URLから判定できたこと（<span id="findCount">0</span>件）
+          </div>
+          <div class="chips" id="findChips"></div>
+          <p class="hint" style="margin-top:8px">※ ページの中身は取得しません。表示速度・文章の量などは有料レポートで確認します。</p>
+        </div>
+
+        <div class="q-list" id="qList"></div>
+        <p class="form-msg" id="formMsg" role="alert"></p>
+
+        <div class="submit-row">
+          <button class="btn btn-primary" type="button" id="runBtn">
+            スコアを出す
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="sample-btn" type="button" id="sampleBtn">サンプルで試す</button>
+          <button class="sample-btn" type="button" id="resetBtn">リセット</button>
+        </div>
+      </div>
+
+      <div class="card result" id="result" aria-live="polite">
+        <div class="res-top">
+          <div class="ring">
+            <svg viewBox="0 0 124 124" aria-hidden="true">
+              <circle class="bg" cx="62" cy="62" r="52"></circle>
+              <circle class="fg" id="ringFg" cx="62" cy="62" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+            </svg>
+            <div class="ring-num"><b id="scoreValue">0</b><span>SCORE /100</span></div>
+          </div>
+          <div class="res-headline">
+            <span class="res-grade" id="gradePill">—</span>
+            <p class="res-title" id="gradeTitle"></p>
+            <p class="res-url" id="resUrl"></p>
+          </div>
+        </div>
+        <div class="res-body">
+          <div class="res-sec">
+            <h3>カテゴリ別の点数 <em>どこが弱いか</em></h3>
+            <div class="cats" id="catBars"></div>
+          </div>
+          <div class="res-sec">
+            <h3>課題サマリー <em>なぜ点数が下がったか</em></h3>
+            <div class="issues" id="issueList"></div>
+          </div>
+          <div class="res-sec">
+            <h3>改善の優先度 <em>この順番でやると無駄がない</em></h3>
+            <div class="acts" id="actGroups"></div>
+          </div>
+          <div class="cta-box" id="ctaBox">
+            <h4 id="ctaTitle"></h4>
+            <p id="ctaText"></p>
+            <div class="cta-acts">
+              <a class="btn btn-primary" id="ctaPrimary" href="#report">詳細レポート（2,980円）を見る</a>
+              <a class="btn btn-ghost" id="ctaSecondary" href="#build">制作の目安を見る</a>
+            </div>
+          </div>
+          <div class="res-tools no-print">
+            <button class="tool" type="button" id="copyBtn">結果をコピー</button>
+            <button class="tool" type="button" id="printBtn">PDF／印刷で保存</button>
+            <span class="hint" style="margin:0" id="copyNote">結果は保存されません。必要なときはコピーか印刷で残してください。</span>
+          </div>
+          <div class="copy-panel no-print" id="copyPanel">
+            <textarea id="copyArea" readonly aria-label="診断結果のテキスト（長押しでコピー）"></textarea>
+          </div>
+          <p class="res-disc">この診断は、URLから読み取れる情報とご入力の回答に基づく簡易判定です。実際の表示速度・検索順位・アクセス状況は測定していません。売上や集客を保証するものではなく、改善の優先順位を決めるための目安です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="report">
+    <div class="wrap">
+      <h2>簡易診断の「なぜ」まで知りたい人へ<br>詳細レポート（2,980円）</h2>
+      <p class="sub">無料診断は「どこが弱いか」まで。有料レポートは、実際にページを取得して<strong>なぜ弱いのか・どう直すか・いくらで直せるか</strong>まで、A4・12〜16ページにまとめます。</p>
+      <div class="price-line">
+        <b>2,980円</b>
+        <span>（税込・PDF納品／追加の月額なし）</span>
+      </div>
+      <div class="grid2" id="reportItems">
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>3行サマリー</strong>：いま直すべき1点／今月やる3手／制作で解く領域</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>スコアの判定根拠</strong>：全項目の点数と、なぜそう判定したか</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>スマホ実機の見え方</strong>：幅390px／768px／1280pxのスクリーンショット3枚</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>ファーストビュー診断</strong>：3秒で「誰の・何の・どこ」が伝わるか</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>SEO基礎</strong>：タイトル・見出し構造・内部リンク・インデックス状況</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>AI検索での見え方</strong>：ChatGPT・Gemini・Perplexityで引用される要素があるか</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>コンテンツの不足分</strong>：そのまま使える見出し案つき</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>問い合わせ導線</strong>：フォーム・電話・LINEの配置と項目の見直し</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>競合3社との比較表</strong>：同一商圏・公開情報のみで比較</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>90日改善ロードマップ</strong>：週ごとに「誰が・何を」</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>チェックリスト20項目</strong>：優先順位と工数見積りつき</span></div>
+        <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>制作の見積り</strong>：ライトとスタンダードのどちらが妥当か</span></div>
+      </div>
+      <div class="cta-acts" style="margin-top:22px">
+        <a class="btn btn-primary" id="buyBtn" href="#diagnose">まず無料診断でスコアを見る</a>
+        <a class="btn btn-ghost" href="#build">制作のプランを見る</a>
+      </div>
+      <p class="hint" id="buyNote" style="margin-top:10px">販売ページは現在準備中です。公開時にここに購入リンクが入ります。</p>
+    </div>
+  </section>
+
+  <section class="band" id="build">
+    <div class="wrap">
+      <h2>レポートで終わらせず、制作まで<br>作る場合は 3〜5万円〜</h2>
+      <p class="sub">診断で見つかった課題のうち、作り直しが必要なものは制作で解決します。サンプルは業種別に公開しています（架空の店舗で作った見本です）。</p>
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-name">ライト</div>
+          <div class="plan-price">29,800円<small>（税込）</small></div>
+          <ul>
+            <li>1ページのランディング／店舗ページ</li>
+            <li>スマホ対応・電話／地図／フォーム</li>
+            <li>公開後の軽微な修正 2回</li>
+          </ul>
+        </div>
+        <div class="plan pick">
+          <div class="plan-name">スタンダード（おすすめ）</div>
+          <div class="plan-price">49,800円<small>（税込）＋月額9,800円</small></div>
+          <ul>
+            <li>5ページ前後のサイト一式</li>
+            <li>SEO基礎・FAQ・お知らせの型を実装</li>
+            <li>月額：更新代行・バックアップ・改善1件</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="plan-name">リニューアル</div>
+          <div class="plan-price">要見積り<small>（3〜5万円〜）</small></div>
+          <ul>
+            <li>既存サイトの作り直し</li>
+            <li>診断レポートの改善リストを反映</li>
+            <li>ドメイン・サーバーは実費（年約15,000円）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cta-acts" style="margin-top:22px">
+        <a class="btn btn-primary" href="#diagnose">無料診断に戻る</a>
+      </div>
+      <p class="hint" style="margin-top:10px">制作のご依頼は、内容を確認したうえでお見積りをお出しします。金額の確定・ご契約は必ずやり取りのうえで行います。</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="faq">
+    <div class="wrap">
+      <h2>よくある質問</h2>
+      <div class="faq">
+        <details>
+          <summary>診断は何を見ていますか？</summary>
+          <p>URLから分かる範囲（httpsか、独自ドメインか、URLの形、スマホ専用URLの分離など6項目）と、7つの質問（スマホの読みやすさ、連絡先、検索結果の見出し、サービス・料金の分かりやすさ、更新の鮮度、FAQ、問い合わせ導線）です。合計100点で採点します。</p>
+        </details>
+        <details>
+          <summary>個人情報の入力は必要ですか？</summary>
+          <p>必要ありません。入力するのはURL（任意）と選択式の回答だけです。名前・メールアドレス・電話番号の入力欄はありません。入力内容はブラウザの中で計算されるだけで、サーバーには送信されません。</p>
+        </details>
+        <details>
+          <summary>診断結果は保存されますか？</summary>
+          <p>されません。ページを閉じると消えます。「結果をコピー」または「PDF／印刷で保存」で、必要なときだけ手元に残せます。</p>
+        </details>
+        <details>
+          <summary>表示速度やアクセス数も分かりますか？</summary>
+          <p>無料診断の対象外です。ページの中身を取得しない設計のため、実際の表示速度・検索順位・アクセス状況は測っていません。有料の詳細レポートでは、公開ページを取得して表示幅ごとの見え方やHTML構造を確認します。</p>
+        </details>
+        <details>
+          <summary>点数が低くても大丈夫ですか？</summary>
+          <p>大丈夫です。点数より大切なのは「直す順番」です。優先度A（無料・当日でできる）から着手すると、1〜2週間で見え方が変わります。</p>
+        </details>
+        <details>
+          <summary>診断したあと、営業の連絡は来ますか？</summary>
+          <p>来ません。連絡先を伺っていないので、こちらから連絡する手段がありません。必要な場合だけ、ご自身のタイミングでお問い合わせください。</p>
+        </details>
+        <details>
+          <summary>誰が作っていますか？</summary>
+          <p>屋号「web-craft-desk」の個人事業です。デザインと実装、診断レポートの作成を行っています。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="brand"><span class="brand-mark">w</span>web-craft-desk</div>
+    <small>
+      © 2026 web-craft-desk<br>
+      本診断は簡易判定であり、売上・集客・検索順位を保証するものではありません。<br>
+      個人情報の入力欄はありません。診断結果は送信・保存されません。
+    </small>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   Webサイト無料簡易診断 — ロジックとUI
+   設計：スコア計算は DOM に依存しない純関数（AUDIT.*）に分離。
+        外部通信・Cookie・localStorage は一切使わない。
+   ========================================================= */
+var CONFIG = {
+  brand: 'web-craft-desk',
+  reportPrice: 2980,
+  reportUrl: '',   /* 有料レポートの販売URL（note/BOOTH）。公開時に差し込む */
+  buildUrl: ''     /* 制作相談のフォームURL。公開時に差し込む */
+};
+
+var AUDIT = (function () {
+  'use strict';
+
+  /* ---------- 質問（7問・各10点） ---------- */
+  var QUESTIONS = [
+    { id: 'q1', cat: 'mobile', catLabel: 'スマホ対応', points: 10,
+      text: 'スマホで開いたとき、文字が小さい・横にスクロールする・ボタンが押しにくい、と感じることはない' },
+    { id: 'q2', cat: 'mobile', catLabel: 'スマホ対応', points: 10,
+      text: '電話番号・住所・営業時間が、スマホでタップして使える形（電話発信・地図）で載っている' },
+    { id: 'q3', cat: 'seo', catLabel: 'SEO基礎', points: 10,
+      text: '検索結果に出る見出し（タイトル）に、地域名やサービス名が入っている' },
+    { id: 'q4', cat: 'seo', catLabel: 'SEO基礎', points: 10,
+      text: 'サービス内容と料金の目安が、初めての人が1ページで分かる形になっている' },
+    { id: 'q5', cat: 'aio', catLabel: 'AI検索・コンテンツ', points: 10,
+      text: 'お知らせ・ブログなど、3か月以内に更新された内容がある' },
+    { id: 'q6', cat: 'aio', catLabel: 'AI検索・コンテンツ', points: 10,
+      text: 'よくある質問（FAQ）や、専門用語の説明が書かれている' },
+    { id: 'q7', cat: 'cv', catLabel: '問い合わせ導線', points: 10,
+      text: '問い合わせ・予約・LINEなど、申込み手段が1タップで見つかる場所にある' }
+  ];
+
+  var CATS = [
+    { key: 'base',   label: 'サイト基盤',         max: 30 },
+    { key: 'mobile', label: 'スマホ対応',         max: 20 },
+    { key: 'seo',    label: 'SEO基礎',            max: 20 },
+    { key: 'aio',    label: 'AI検索・コンテンツ', max: 20 },
+    { key: 'cv',     label: '問い合わせ導線',     max: 10 }
+  ];
+
+  /* ---------- 無料ホスト（独自ドメインでない） ---------- */
+  var FREE_HOSTS = [
+    ['jimdofree.com', 'Jimdo 無料版'], ['jimdo.com', 'Jimdo'],
+    ['wixsite.com', 'Wix 無料版'], ['ameblo.jp', 'アメブロ'],
+    ['blogspot.com', 'Blogger'], ['blogspot.jp', 'Blogger'],
+    ['hatenablog.com', 'はてなブログ'], ['hatenablog.jp', 'はてなブログ'],
+    ['fc2.com', 'FC2'], ['livedoor.biz', 'livedoor Blog'],
+    ['seesaa.net', 'Seesaaブログ'], ['goope.jp', 'グーペ'],
+    ['thebase.in', 'BASE'], ['stores.jp', 'STORES'],
+    ['sakura.ne.jp', 'レンタルサーバーの共用アドレス'],
+    ['lolipop.jp', 'レンタルサーバーの共用アドレス'],
+    ['value-domain.com', 'レンタルサーバーの共用アドレス'],
+    ['canva.site', 'Canva'], ['github.io', 'GitHub Pages'],
+    ['pages.dev', 'Cloudflare Pages'], ['netlify.app', 'Netlify'],
+    ['vercel.app', 'Vercel'], ['wordpress.com', 'WordPress.com'],
+    ['note.com', 'note'], ['peraichi.com', 'ペライチ'],
+    ['studio.design', 'STUDIO'], ['myshopify.com', 'Shopify'],
+    ['square.site', 'Square'], ['strikingly.com', 'Strikingly'],
+    ['business.site', 'Googleビジネスプロフィールのサイト']
+  ];
+
+  /* ---------- 課題と打ち手の定義 ---------- */
+  var DEFS = {
+    q1: { cat: 'mobile', title: 'スマホで読みにくい画面になっている',
+      why: 'スマホからの訪問が主流のいま、指で読めない画面はそのまま離脱になります。ここが最大の機会損失です。',
+      p: 'A', act: '文字サイズ・行間・余白・ボタンの大きさを整える', effort: '1〜2時間', impact: '高' },
+    q2: { cat: 'mobile', title: '電話・住所・営業時間がタップで使えない',
+      why: '「電話したい」「行きたい」と思った瞬間に1タップで動けないと、そのまま他店の検索に戻られます。',
+      p: 'A', act: '電話番号をタップ発信に、住所に地図を埋め込む', effort: '30分', impact: '高' },
+    q3: { cat: 'seo', title: '検索結果の見出しに地域名・サービス名がない',
+      why: '「地域名＋業種」で探している人に、そもそも見つけてもらいにくくなります。',
+      p: 'A', act: 'タイトルと説明文に「地域名＋サービス名」を入れる', effort: '30分', impact: '中' },
+    q4: { cat: 'seo', title: 'サービス内容と料金の目安が1ページで分からない',
+      why: '比較している人は「いくらか」「何をしてくれるか」が分からないと、問い合わせの前に去ります。',
+      p: 'C', act: 'サービス・料金ページを1枚新しく作る', effort: '2〜3時間', impact: '中' },
+    q5: { cat: 'aio', title: '3か月以上、更新が止まっている',
+      why: '更新の止まったサイトは、GoogleにもAI検索にも「今もやっているのか」が伝わりません。',
+      p: 'B', act: 'お知らせを月1本（事例・症例・相談記録）に絞って再開する', effort: '1時間/月', impact: '中' },
+    q6: { cat: 'aio', title: 'よくある質問（FAQ）がない',
+      why: 'FAQはお客さんの不安を先に消すと同時に、ChatGPTやGeminiが引用しやすい形でもあります。',
+      p: 'A', act: '実際に聞かれた質問を5つ、回答付きで載せる', effort: '1時間', impact: '中' },
+    q7: { cat: 'cv', title: '問い合わせ手段が見つけにくい',
+      why: '申込みたい人の最後の一歩を、スクロールの奥に隠している状態です。',
+      p: 'A', act: '画面下に固定の電話・LINE・フォームの帯を置く', effort: '30分', impact: '高' },
+    u1: { cat: 'base', title: 'SSL未対応（http）で公開されている',
+      why: 'ブラウザに「保護されていない通信」と表示され、フォーム入力の前に離脱されます。',
+      p: 'A', act: 'サーバーのSSL設定を有効にしてhttpsに統一する', effort: '30分〜', impact: '高' },
+    u2: { cat: 'base', title: '無料版・共用のドメインのまま',
+      why: '信頼面でも検索面でも不利で、URLを名刺やチラシに載せにくくなります。',
+      p: 'B', act: '独自ドメインを取得して移行する（実費 年約1,500〜3,000円）', effort: '1〜2時間', impact: '高' },
+    u3: { cat: 'base', title: 'URLに余計なパラメータや記号が入っている',
+      why: '長い動的なURLは共有されにくく、リンクの評価も分散します。',
+      p: 'B', act: '固定URL（/service など）に整理してリダイレクトする', effort: '1時間', impact: '中' },
+    u4: { cat: 'base', title: 'スマホ専用URLを分けている（古い設計）',
+      why: '同じ内容のページが2つある状態になり、更新も二重になります。',
+      p: 'C', act: 'レスポンシブ1本に作り直す', effort: '制作', impact: '中' },
+    u5: { cat: 'base', title: 'ドメインが長い・覚えにくい',
+      why: '口頭で伝えられないURLは、紹介や名刺からの流入を落とします。',
+      p: 'B', act: '短く読めるドメインを取得する（実費）', effort: '1時間', impact: '中' },
+    u6: { cat: 'base', title: 'トップページではなく下層ページを診断している',
+      why: '最初に見られるのはトップページです。そこを基準にした方が改善効果が大きくなります。',
+      p: 'A', act: 'トップページのURLで診断し直す', effort: '1分', impact: '低' }
+  };
+
+  /* ---------- URL解析（URLクラスに依存しない軽量パーサ） ---------- */
+  function parseUrl(input) {
+    var raw = String(input == null ? '' : input).trim();
+    var res = { ok: false, empty: true, href: '', host: '', path: '/', findings: [], points: 0, max: 30 };
+    if (!raw) return res;
+    res.empty = false;
+
+    var s = raw.replace(/^[\s<]+|[\s>]+$/g, '');
+    var scheme = 'https';
+    var hadScheme = false;
+    if (/^http:\/\//i.test(s)) { scheme = 'http'; s = s.replace(/^http:\/\//i, ''); hadScheme = true; }
+    else if (/^https:\/\//i.test(s)) { scheme = 'https'; s = s.replace(/^https:\/\//i, ''); hadScheme = true; }
+    else if (/^[a-z][a-z0-9+.\-]*:\/\//i.test(s)) { scheme = 'other'; s = s.replace(/^[a-z][a-z0-9+.\-]*:\/\//i, ''); hadScheme = true; }
+
+    var hashIdx = s.indexOf('#');
+    if (hashIdx >= 0) s = s.slice(0, hashIdx);
+
+    var query = '';
+    var qIdx = s.indexOf('?');
+    if (qIdx >= 0) { query = s.slice(qIdx + 1); s = s.slice(0, qIdx); }
+
+    var host = s, path = '/';
+    var slash = s.indexOf('/');
+    if (slash >= 0) { host = s.slice(0, slash); path = s.slice(slash) || '/'; }
+    host = host.toLowerCase();
+    host = host.replace(/:\d+$/, '');
+    host = host.replace(/\.+$/, '');
+
+    if (!host || host.indexOf('.') < 0 || !/^[a-z0-9.\-]+$/.test(host) || /^[.\-]|[.\-]{2}|[.\-]$/.test(host)) {
+      res.error = 'URLの形式を確認してください（例：example.co.jp）';
+      return res;
+    }
+
+    res.ok = true;
+    res.input = raw;
+    res.host = host;
+    res.path = path;
+    res.query = query;
+    res.href = (scheme === 'http' ? 'http://' : 'https://') + host + path + (query ? '?' + query : '');
+    res.scheme = scheme;
+    res.findings = urlFindings(res, hadScheme);
+    var pts = 0;
+    for (var i = 0; i < res.findings.length; i++) pts += res.findings[i].points;
+    res.points = pts;
+    return res;
+  }
+
+  function urlFindings(u, hadScheme) {
+    var out = [];
+    var i;
+
+    /* U1 SSL */
+    if (u.scheme === 'https') {
+      out.push({ id: 'u1', status: 'ok', points: 5, label: 'https（SSL）対応' });
+    } else if (u.scheme === 'http') {
+      out.push({ id: 'u1', status: 'risk', points: 0, label: 'http（SSL未対応）' });
+    } else {
+      out.push({ id: 'u1', status: 'warn', points: 0, label: 'http/https以外の形式' });
+    }
+
+    /* U2 独自ドメイン */
+    var freeName = '';
+    for (i = 0; i < FREE_HOSTS.length; i++) {
+      var fh = FREE_HOSTS[i][0];
+      if (u.host === fh || u.host.slice(-(fh.length + 1)) === '.' + fh) { freeName = FREE_HOSTS[i][1]; break; }
+    }
+    if (freeName) {
+      out.push({ id: 'u2', status: 'risk', points: 0, label: '無料・共用ドメイン（' + freeName + '）' });
+    } else {
+      out.push({ id: 'u2', status: 'ok', points: 5, label: '独自ドメイン' });
+    }
+
+    /* U3 URLの簡潔さ */
+    var messy = /(^|&)(id|page_id|p|post|cat|category|item|mode|no)=/i.test(u.query);
+    var tooLong = (u.host + u.path + (u.query ? '?' + u.query : '')).length > 75;
+    var depth = u.path.replace(/^\/|\/$/g, '').split('/').filter(function (x) { return x; }).length;
+    if (messy || tooLong || depth > 3) {
+      out.push({ id: 'u3', status: 'risk', points: 0, label: 'URLにパラメータ・階層が多く整理されていない' });
+    } else if (u.query) {
+      out.push({ id: 'u3', status: 'warn', points: 3, label: 'URLにパラメータが付いている' });
+    } else {
+      out.push({ id: 'u3', status: 'ok', points: 5, label: 'URLがシンプル' });
+    }
+
+    /* U4 スマホ専用URL */
+    var sp = /^\/(sp|smartphone|mobile|m)(\/|$)/i.test(u.path) || /^m\./.test(u.host);
+    if (sp) {
+      out.push({ id: 'u4', status: 'risk', points: 0, label: 'スマホ専用URLを分離している' });
+    } else {
+      out.push({ id: 'u4', status: 'ok', points: 5, label: 'スマホ共用の1URL' });
+    }
+
+    /* U5 ドメインの読みやすさ */
+    var core = u.host.split('.')[0] || '';
+    var hyphens = (u.host.match(/-/g) || []).length;
+    var digits = (u.host.match(/\d/g) || []).length;
+    if (core.length > 24 || hyphens > 2 || digits > 5) {
+      out.push({ id: 'u5', status: 'warn', points: 2, label: 'ドメインが長い／数字・記号が多い' });
+    } else {
+      out.push({ id: 'u5', status: 'ok', points: 5, label: 'ドメインが短く読みやすい' });
+    }
+
+    /* U6 トップページか */
+    if (depth === 0) {
+      out.push({ id: 'u6', status: 'ok', points: 5, label: 'トップページを診断' });
+    } else if (depth === 1) {
+      out.push({ id: 'u6', status: 'warn', points: 3, label: '下層ページを診断（トップ推奨）' });
+    } else {
+      out.push({ id: 'u6', status: 'risk', points: 0, label: '深い下層ページを診断（トップ推奨）' });
+    }
+
+    return out;
+  }
+
+  /* ---------- 回答の点数（はい10／わからない5／いいえ0） ---------- */
+  function answerPoints(v) {
+    if (v === 'yes') return 10;
+    if (v === 'unsure') return 5;
+    return 0;
+  }
+
+  function gradeOf(total) {
+    if (total >= 85) return { key: 'A', label: 'A ／ 良好', title: '良好です。ここからは「攻め」の改善で差がつきます。', color: '#2DD4A7' };
+    if (total >= 70) return { key: 'B', label: 'B ／ 合格ライン', title: '合格ライン。あと数点で「選ばれるサイト」になります。', color: '#7BD3B8' };
+    if (total >= 50) return { key: 'C', label: 'C ／ 要改善', title: '要改善。直す順番を決めれば1〜2週間で見違えます。', color: '#F4B942' };
+    return { key: 'D', label: 'D ／ 危険', title: 'まずスマホ表示と問い合わせ導線の2点だけ直してください。', color: '#F08A78' };
+  }
+
+  /* ---------- 診断本体 ---------- */
+  function analyze(urlRes, answers) {
+    answers = answers || {};
+    urlRes = urlRes || { ok: false, findings: [], points: 0, max: 30, empty: true };
+
+    var catScore = { base: 0, mobile: 0, seo: 0, aio: 0, cv: 0 };
+    var issues = [];
+    var i, q, ans;
+
+    /* URL由来 */
+    if (urlRes.ok) {
+      for (i = 0; i < urlRes.findings.length; i++) {
+        var f = urlRes.findings[i];
+        catScore.base += f.points;
+        if (f.status === 'risk' || f.status === 'warn') {
+          var d = DEFS[f.id];
+          issues.push({
+            key: f.id, cat: 'base', severity: f.status === 'risk' ? 2 : 1,
+            title: d.title, why: d.why,
+            action: { p: d.p, t: d.act, e: d.effort, i: d.impact }
+          });
+        }
+      }
+    }
+
+    /* 質問由来 */
+    for (i = 0; i < QUESTIONS.length; i++) {
+      q = QUESTIONS[i];
+      ans = answers[q.id];
+      var pts = answerPoints(ans);
+      catScore[q.cat] += pts;
+      if (ans !== 'yes') {
+        var dd = DEFS[q.id];
+        issues.push({
+          key: q.id, cat: q.cat, severity: ans === 'no' ? 3 : 1,
+          title: (ans === 'unsure' ? '未確認：' : '') + dd.title,
+          why: ans === 'unsure' ? '「わからない」は、実際には直せていないことが多い項目です。まず現状を確認しましょう。' : dd.why,
+          action: { p: dd.p, t: dd.act, e: dd.effort, i: dd.impact }
+        });
+      }
+    }
+
+    var total = 0;
+    var cats = [];
+    for (i = 0; i < CATS.length; i++) {
+      total += catScore[CATS[i].key];
+      cats.push({ key: CATS[i].key, label: CATS[i].label, score: catScore[CATS[i].key], max: CATS[i].max });
+    }
+    if (!urlRes.ok) {
+      /* URL未入力：100点満点のうち30点分は「未判定」として満点換算し、判定可能な70点で見る */
+      var raw70 = total;
+      total = Math.round(raw70 / 70 * 100);
+      cats[0].score = 0;
+      cats[0].max = 30;
+      cats[0].undetermined = true;
+    }
+    if (total > 100) total = 100;
+
+    issues.sort(function (a, b) { return b.severity - a.severity; });
+
+    /* 打ち手を優先度でグループ化（重複キーは1回だけ） */
+    var groups = { A: [], B: [], C: [] };
+    var seen = {};
+    for (i = 0; i < issues.length; i++) {
+      var it = issues[i];
+      if (seen[it.key]) continue;
+      seen[it.key] = 1;
+      groups[it.action.p].push({ key: it.key, t: it.action.t, e: it.action.e, i: it.action.i, from: it.title });
+    }
+
+    return {
+      total: total,
+      grade: gradeOf(total),
+      cats: cats,
+      issues: issues.slice(0, 5),
+      issueCount: issues.length,
+      groups: groups,
+      urlJudged: !!urlRes.ok
+    };
+  }
+
+  function summarize(result, answers) {
+    var lines = [];
+    var top = null;
+    var i;
+    for (i = 0; i < result.issues.length; i++) { if (result.issues[i].severity >= 2) { top = result.issues[i]; break; } }
+    if (!top && result.issues.length) top = result.issues[0];
+    lines.push('スコア：' + result.total + '点／100（' + result.grade.label + '）');
+    if (top) lines.push('いちばん効く1手：' + top.action.t + '（目安 ' + top.action.e + '・効果 ' + top.action.i + '）');
+    var a = result.groups.A.length, b = result.groups.B.length, c = result.groups.C.length;
+    lines.push('打ち手の内訳：無料ですぐ ' + a + '件／1〜2週間 ' + b + '件／制作で解決 ' + c + '件');
+    return lines.join('\n');
+  }
+
+  return {
+    CONFIG: CONFIG,
+    QUESTIONS: QUESTIONS,
+    CATS: CATS,
+    parseUrl: parseUrl,
+    analyze: analyze,
+    summarize: summarize,
+    gradeOf: gradeOf
+  };
+})();
+
+/* =========================================================
+   UI 層
+   ========================================================= */
+(function () {
+  if (typeof document === 'undefined') return;
+
+  var state = { url: null, answers: {}, result: null };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  /* ---- 質問の描画 ---- */
+  function renderQuestions() {
+    var html = '';
+    for (var i = 0; i < AUDIT.QUESTIONS.length; i++) {
+      var q = AUDIT.QUESTIONS[i];
+      html += '<div class="q" id="row-' + q.id + '">'
+        + '<div class="q-head"><span class="q-num">Q' + (i + 1) + '</span><span class="q-cat">' + esc(q.catLabel) + '</span></div>'
+        + '<p class="q-text">' + esc(q.text) + '</p>'
+        + '<div class="seg" role="radiogroup" aria-label="Q' + (i + 1) + '">'
+        + '<button type="button" role="radio" aria-checked="false" data-qid="' + q.id + '" data-val="yes">はい</button>'
+        + '<button type="button" role="radio" aria-checked="false" data-qid="' + q.id + '" data-val="unsure">わからない</button>'
+        + '<button type="button" role="radio" aria-checked="false" data-qid="' + q.id + '" data-val="no">いいえ</button>'
+        + '</div></div>';
+    }
+    $('qList').innerHTML = html;
+
+    $('qList').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.seg button') : null;
+      if (!btn) return;
+      setAnswer(btn.getAttribute('data-qid'), btn.getAttribute('data-val'));
+    });
+  }
+
+  function setAnswer(qid, val) {
+    state.answers[qid] = val;
+    var row = $('row-' + qid);
+    if (!row) return;
+    var btns = row.querySelectorAll('.seg button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-checked', btns[i].getAttribute('data-val') === val ? 'true' : 'false');
+    }
+    row.className = 'q answered';
+    $('formMsg').className = 'form-msg';
+  }
+
+  /* ---- URL判定 ---- */
+  function runUrlCheck(showError) {
+    var raw = $('siteUrl').value;
+    var res = AUDIT.parseUrl(raw);
+    state.url = res;
+    var errBox = $('urlError');
+    var box = $('findings');
+
+    if (res.empty) {
+      box.className = 'findings';
+      errBox.className = 'url-error';
+      return res;
+    }
+    if (!res.ok) {
+      box.className = 'findings';
+      errBox.textContent = res.error || 'URLを確認してください。';
+      errBox.className = 'url-error show';
+      return res;
+    }
+    errBox.className = 'url-error';
+    var chips = '';
+    for (var i = 0; i < res.findings.length; i++) {
+      var f = res.findings[i];
+      var icon = f.status === 'ok' ? '✓' : (f.status === 'warn' ? '!' : '×');
+      chips += '<span class="chip ' + f.status + '">' + icon + ' ' + esc(f.label) + '</span>';
+    }
+    $('findChips').innerHTML = chips;
+    $('findCount').textContent = String(res.findings.length);
+    box.className = 'findings show';
+    return res;
+  }
+
+  /* ---- 結果の描画 ---- */
+  function render(result) {
+    var card = $('result');
+    card.className = 'card result show';
+
+    $('scoreValue').textContent = String(result.total);
+    var g = result.grade;
+    $('gradePill').textContent = g.label;
+    $('gradeTitle').textContent = g.title;
+    $('resUrl').textContent = state.url && state.url.ok
+      ? '診断対象：' + state.url.href
+      : '診断対象：URL未入力（URLから判定する6項目＝30点分を除いた70点満点を100点換算しています）';
+
+    var circumference = 2 * Math.PI * 52;
+    var ring = $('ringFg');
+    ring.setAttribute('stroke-dasharray', String(circumference.toFixed(1)));
+    ring.style.stroke = g.color;
+    ring.style.strokeDashoffset = String(circumference.toFixed(1));
+    setTimeout(function () {
+      ring.style.strokeDashoffset = String((circumference * (1 - result.total / 100)).toFixed(1));
+    }, 60);
+
+    /* カテゴリ */
+    var cb = '';
+    for (var i = 0; i < result.cats.length; i++) {
+      var c = result.cats[i];
+      var pct = c.undetermined ? 0 : Math.round(c.score / c.max * 100);
+      cb += '<div class="cat"><span class="cat-name">' + esc(c.label) + '</span>'
+        + '<span class="bar"><i data-pct="' + pct + '"></i></span>'
+        + '<span class="cat-val">' + (c.undetermined ? '—' : pct + '%') + '</span></div>';
+    }
+    $('catBars').innerHTML = cb;
+    setTimeout(function () {
+      var bars = $('catBars').querySelectorAll('.bar i');
+      for (var j = 0; j < bars.length; j++) bars[j].style.width = bars[j].getAttribute('data-pct') + '%';
+    }, 80);
+
+    /* 課題 */
+    var ih = '';
+    for (var k = 0; k < result.issues.length; k++) {
+      var it = result.issues[k];
+      ih += '<div class="issue"><span class="sev s' + it.severity + '">' + (it.severity === 3 ? '!' : (it.severity === 2 ? '!' : '?')) + '</span>'
+        + '<div><p class="issue-t">' + esc(it.title) + '</p><p class="issue-w">' + esc(it.why) + '</p></div></div>';
+    }
+    if (!ih) {
+      ih = '<div class="issue"><span class="sev s1">✓</span><div><p class="issue-t">目立った減点はありませんでした</p>'
+        + '<p class="issue-w">次は「事例」「FAQ」「AI検索で引用される文章」など、攻めの改善に進む段階です。</p></div></div>';
+    }
+    $('issueList').innerHTML = ih;
+
+    /* 打ち手 */
+    var groupsMeta = [
+      { key: 'A', label: '優先度A｜無料・今日中にできる', note: 'まずここから' },
+      { key: 'B', label: '優先度B｜1〜2週間でできる', note: '次にここ' },
+      { key: 'C', label: '優先度C｜制作・リニューアルで解決', note: 'まとめて直す' }
+    ];
+    var ah = '';
+    for (var m = 0; m < groupsMeta.length; m++) {
+      var gm = groupsMeta[m];
+      var list = result.groups[gm.key];
+      if (!list || !list.length) continue;
+      var inner = '';
+      for (var n = 0; n < list.length; n++) {
+        var a = list[n];
+        inner += '<div class="act"><div><p class="act-t">' + esc(a.t) + '</p>'
+          + '<p class="act-d">理由：' + esc(a.from) + '</p></div>'
+          + '<div class="act-meta"><b>効果 ' + esc(a.i) + '</b>目安 ' + esc(a.e) + '</div></div>';
+      }
+      ah += '<div class="act-group"><div class="act-head"><span class="pill ' + gm.key + '">' + gm.key + '</span>'
+        + esc(gm.label) + '<span style="margin-left:auto;font-weight:600;color:#6B7C82">' + esc(gm.note) + '</span></div>'
+        + '<div class="act-list">' + inner + '</div></div>';
+    }
+    if (!ah) {
+      ah = '<div class="act-group"><div class="act-head"><span class="pill A">A</span>大きな減点はありません</div>'
+        + '<div class="act-list"><div class="act"><div><p class="act-t">事例ページとFAQを増やして、AI検索で引用される状態を作る</p>'
+        + '<p class="act-d">理由：すでに基礎ができているため、差がつくのは「中身の厚み」です。</p></div>'
+        + '<div class="act-meta"><b>効果 高</b>目安 2〜3時間</div></div></div></div>';
+    }
+    $('actGroups').innerHTML = ah;
+
+    /* CTA */
+    var ctaTitle, ctaText, primLabel, secLabel;
+    if (result.total < 70) {
+      ctaTitle = 'この3点の「なぜ」と「直し方」を、12ページのレポートにします。';
+      ctaText = '簡易診断は表面だけです。詳細レポートでは、実際のページを取得して表示幅ごとの見え方・HTML構造・競合3社との比較・90日の進め方まで整理します（2,980円／PDF）。';
+      primLabel = '詳細レポート（2,980円）を見る';
+      secLabel = '制作の目安を見る';
+    } else {
+      ctaTitle = '基礎はできています。次は「選ばれる理由」を作る番です。';
+      ctaText = '事例・FAQ・料金の見せ方を整えると、同じアクセスでも問い合わせが変わります。レポートで改善リストを作るか、制作でまとめて直すかを選べます。';
+      primLabel = '制作のプランを見る';
+      secLabel = '詳細レポート（2,980円）を見る';
+    }
+    $('ctaTitle').textContent = ctaTitle;
+    $('ctaText').textContent = ctaText;
+    var p1 = $('ctaPrimary'), p2 = $('ctaSecondary');
+    p1.textContent = primLabel;
+    p2.textContent = secLabel;
+    p1.setAttribute('href', result.total < 70 ? '#report' : '#build');
+    p2.setAttribute('href', result.total < 70 ? '#build' : '#report');
+
+    $('copyNote').textContent = '結果は保存されません。必要なときはコピーか印刷で残してください。';
+  }
+
+  /* ---- 実行 ---- */
+  function run() {
+    var urlRes = state.url;
+    var typed = $('siteUrl').value.trim();
+    if (typed && (!urlRes || !urlRes.ok || urlRes.input !== typed)) {
+      urlRes = runUrlCheck(true);
+    }
+    var missing = [];
+    for (var i = 0; i < AUDIT.QUESTIONS.length; i++) {
+      if (!state.answers[AUDIT.QUESTIONS[i].id]) missing.push(i + 1);
+    }
+    if (missing.length) {
+      var msg = $('formMsg');
+      msg.textContent = 'Q' + missing.join('・Q') + ' が未回答です。7問すべて選ぶと結果が出ます。';
+      msg.className = 'form-msg show';
+      var first = $('row-' + AUDIT.QUESTIONS[missing[0] - 1].id);
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var result = AUDIT.analyze(state.url, state.answers);
+    state.result = result;
+    render(result);
+    $('step3').className = 'step on';
+    var card = $('result');
+    if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---- コピー ---- */
+  function copyResult() {
+    if (!state.result) return;
+    var r = state.result;
+    var text = '【Webサイト簡易診断】' + CONFIG.brand + '\n'
+      + (state.url && state.url.ok ? '対象：' + state.url.href + '\n' : '')
+      + 'スコア：' + r.total + '点／100（' + r.grade.label + '）\n\n'
+      + r.cats.map(function (c) { return '・' + c.label + '：' + (c.undetermined ? '未判定' : Math.round(c.score / c.max * 100) + '%'); }).join('\n')
+      + '\n\n【課題】\n'
+      + (r.issues.length ? r.issues.map(function (it) { return '・' + it.title; }).join('\n') : '・目立った減点なし')
+      + '\n\n【改善の順番】\n'
+      + ['A', 'B', 'C'].map(function (k) {
+          var arr = r.groups[k];
+          if (!arr.length) return '';
+          return arr.map(function (a) { return k + '｜' + a.t + '（' + a.e + '）'; }).join('\n') + '\n';
+        }).join('')
+      + '\n※簡易判定です。売上・集客を保証するものではありません。';
+
+    var note = $('copyNote');
+    var area = $('copyArea');
+    /* クリップボードが使えない環境（アプリ内の画面など）でも残せるよう、まず選択できる形で出す */
+    area.value = text;
+    $('copyPanel').className = 'copy-panel show';
+    var done = function () { note.textContent = 'コピーしました。'; };
+    var showOnly = function () { note.textContent = '下のテキストを長押ししてコピーしてください。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(done, showOnly);
+      } catch (e) {
+        showOnly();
+      }
+    } else {
+      showOnly();
+    }
+    if (area.focus) { try { area.focus(); area.setSelectionRange(0, text.length); } catch (e) {} }
+  }
+
+  /* ---- 初期化 ---- */
+  function init() {
+    renderQuestions();
+
+    $('checkUrl').addEventListener('click', function () { runUrlCheck(true); });
+    $('siteUrl').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); runUrlCheck(true); }
+    });
+    $('runBtn').addEventListener('click', run);
+
+    $('sampleBtn').addEventListener('click', function () {
+      $('siteUrl').value = 'https://example.jimdofree.com/';
+      runUrlCheck(false);
+      var demo = { q1: 'yes', q2: 'no', q3: 'yes', q4: 'no', q5: 'no', q6: 'yes', q7: 'no' };
+      for (var k in demo) if (demo.hasOwnProperty(k)) setAnswer(k, demo[k]);
+      run();
+    });
+
+    $('resetBtn').addEventListener('click', function () {
+      $('siteUrl').value = '';
+      state.url = null; state.answers = {}; state.result = null;
+      $('findings').className = 'findings';
+      $('urlError').className = 'url-error';
+      var rows = $('qList').querySelectorAll('.q');
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].className = 'q';
+        var btns = rows[i].querySelectorAll('.seg button');
+        for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-checked', 'false');
+      }
+      $('result').className = 'card result';
+      $('step3').className = 'step';
+      $('formMsg').className = 'form-msg';
+      $('qList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('copyBtn').addEventListener('click', copyResult);
+    $('printBtn').addEventListener('click', function () { window.print(); });
+
+    /* 販売URLが設定されていれば差し込む */
+    if (CONFIG.reportUrl) {
+      var b = $('buyBtn');
+      b.setAttribute('href', CONFIG.reportUrl);
+      b.setAttribute('target', '_blank');
+      b.setAttribute('rel', 'noopener');
+      b.textContent = '詳細レポート（' + CONFIG.reportPrice.toLocaleString('ja-JP') + '円）を購入する';
+      $('buyNote').textContent = '購入後、48時間以内にPDFでお送りします。';
+    }
+    if (CONFIG.buildUrl) {
+      /* 制作相談のリンクは #build 内のボタンに差し込む想定（現在はアンカーのみ） */
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
