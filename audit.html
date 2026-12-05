@@ -314,6 +314,9 @@
   .plan-name{font-size:13px;font-weight:800;color:var(--teal-dark)}
   .plan-price{font-size:19px;font-weight:800;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
   .plan-price small{font-size:11px;font-weight:600;color:var(--muted)}
+  .moni{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;color:#8A2B12;background:#FDE7DF;border:1px solid #F5C4B6;border-radius:5px;padding:2px 7px;margin-bottom:6px}
+  .plan-was{margin-top:3px;font-size:11px;color:var(--muted);text-decoration:line-through}
+  .price-line s{font-size:14px;font-weight:600;color:var(--muted)}
   .plan ul{margin-top:9px;display:grid;gap:5px;font-size:12px;color:var(--body)}
   .plan li{display:grid;grid-template-columns:auto 1fr;gap:6px}
   .plan li::before{content:"・";color:var(--teal)}
@@ -474,7 +477,7 @@
             <h4 id="ctaTitle"></h4>
             <p id="ctaText"></p>
             <div class="cta-acts">
-              <a class="btn btn-primary" id="ctaPrimary" href="#report">詳細レポート（2,980円）を見る</a>
+              <a class="btn btn-primary" id="ctaPrimary" href="#report">詳細レポート（ワンコイン500円）を見る</a>
               <a class="btn btn-ghost" id="ctaSecondary" href="#build">制作の目安を見る</a>
             </div>
           </div>
@@ -494,12 +497,15 @@
 
   <section class="band alt" id="report">
     <div class="wrap">
-      <h2>簡易診断の「なぜ」まで知りたい人へ<br>詳細レポート（2,980円）</h2>
+      <div class="moni">発売記念モニター価格</div>
+      <h2>簡易診断の「なぜ」まで知りたい人へ<br>詳細レポート（ワンコイン500円）</h2>
       <p class="sub">無料診断は「どこが弱いか」まで。有料レポートは、実際にページを取得して<strong>なぜ弱いのか・どう直すか・いくらで直せるか</strong>まで、A4・12〜16ページにまとめます。</p>
       <div class="price-line">
-        <b>2,980円</b>
+        <b>500円</b>
+        <s>2,980円</s>
         <span>（税込・PDF納品／追加の月額なし）</span>
       </div>
+      <p class="hint" style="margin-top:6px">発売記念のモニター価格です（通常2,980円）。まず気軽に試してもらうためのワンコイン価格にしました。</p>
       <div class="grid2" id="reportItems">
         <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>3行サマリー</strong>：いま直すべき1点／今月やる3手／制作で解く領域</span></div>
         <div class="item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7C6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>スコアの判定根拠</strong>：全項目の点数と、なぜそう判定したか</span></div>
@@ -524,21 +530,27 @@
 
   <section class="band" id="build">
     <div class="wrap">
-      <h2>レポートで終わらせず、制作まで<br>作る場合は 3〜5万円〜</h2>
-      <p class="sub">診断で見つかった課題のうち、作り直しが必要なものは制作で解決します。サンプルは業種別に公開しています（架空の店舗で作った見本です）。</p>
+      <div class="moni">先着モニター</div>
+      <h2>レポートで終わらせず、制作まで<br>初期9,800円〜で作れます</h2>
+      <p class="sub">診断で見つかった課題のうち、作り直しが必要なものは制作で解決します。実績づくりのため、通常価格から大幅に値引きした先着モニター価格で承ります。サンプルは業種別に公開しています（架空の店舗で作った見本です）。</p>
       <div class="plans">
         <div class="plan">
+          <div class="moni">先着モニター</div>
           <div class="plan-name">ライト</div>
-          <div class="plan-price">29,800円<small>（税込）</small></div>
+          <div class="plan-price">初期 9,800円<small>（税込）＋月額1,980円</small></div>
+          <p class="plan-was">通常 初期29,800円＋月額2,980円</p>
           <ul>
             <li>1ページのランディング／店舗ページ</li>
             <li>スマホ対応・電話／地図／フォーム</li>
             <li>公開後の軽微な修正 2回</li>
+            <li>月額：バックアップ・軽微な修正に対応</li>
           </ul>
         </div>
         <div class="plan pick">
+          <div class="moni">先着モニター</div>
           <div class="plan-name">スタンダード（おすすめ）</div>
-          <div class="plan-price">49,800円<small>（税込）＋月額9,800円</small></div>
+          <div class="plan-price">初期 19,800円<small>（税込）＋月額4,980円</small></div>
+          <p class="plan-was">通常 初期49,800円＋月額9,800円</p>
           <ul>
             <li>5ページ前後のサイト一式</li>
             <li>SEO基礎・FAQ・お知らせの型を実装</li>
@@ -546,8 +558,10 @@
           </ul>
         </div>
         <div class="plan">
-          <div class="plan-name">リニューアル</div>
-          <div class="plan-price">要見積り<small>（3〜5万円〜）</small></div>
+          <div class="moni">先着モニター</div>
+          <div class="plan-name">リニューアル・自由設計</div>
+          <div class="plan-price">1万円台〜<small>（要見積り）</small></div>
+          <p class="plan-was">通常 3〜5万円〜</p>
           <ul>
             <li>既存サイトの作り直し</li>
             <li>診断レポートの改善リストを反映</li>
@@ -618,7 +632,7 @@
    ========================================================= */
 var CONFIG = {
   brand: 'web-craft-desk',
-  reportPrice: 2980,
+  reportPrice: 500,
   reportUrl: '',   /* 有料レポートの販売URL（note/BOOTH）。公開時に差し込む */
   buildUrl: ''     /* 制作相談のフォームURL。公開時に差し込む */
 };
@@ -1115,14 +1129,14 @@ var AUDIT = (function () {
     var ctaTitle, ctaText, primLabel, secLabel;
     if (result.total < 70) {
       ctaTitle = 'この3点の「なぜ」と「直し方」を、12ページのレポートにします。';
-      ctaText = '簡易診断は表面だけです。詳細レポートでは、実際のページを取得して表示幅ごとの見え方・HTML構造・競合3社との比較・90日の進め方まで整理します（2,980円／PDF）。';
-      primLabel = '詳細レポート（2,980円）を見る';
+      ctaText = '簡易診断は表面だけです。詳細レポートでは、実際のページを取得して表示幅ごとの見え方・HTML構造・競合3社との比較・90日の進め方まで整理します（ワンコイン500円／PDF）。';
+      primLabel = '詳細レポート（ワンコイン500円）を見る';
       secLabel = '制作の目安を見る';
     } else {
       ctaTitle = '基礎はできています。次は「選ばれる理由」を作る番です。';
       ctaText = '事例・FAQ・料金の見せ方を整えると、同じアクセスでも問い合わせが変わります。レポートで改善リストを作るか、制作でまとめて直すかを選べます。';
       primLabel = '制作のプランを見る';
-      secLabel = '詳細レポート（2,980円）を見る';
+      secLabel = '詳細レポート（ワンコイン500円）を見る';
     }
     $('ctaTitle').textContent = ctaTitle;
     $('ctaText').textContent = ctaText;
