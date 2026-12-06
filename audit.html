@@ -275,6 +275,9 @@
   .cta-box p{font-size:13px;margin-top:6px;color:var(--body)}
   .cta-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
   .cta-acts .btn{padding:13px 20px;font-size:14px}
+  .cta-box .consult-line{font-size:12.5px;margin-top:12px;margin-bottom:0}
+  .consult-link{color:var(--teal-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .consult-link:hover{text-decoration:underline}
   .res-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
   .tool{
     background:#fff;border:1px solid var(--line-2);border-radius:9px;padding:9px 14px;
@@ -478,6 +481,7 @@
               <a class="btn btn-primary" id="ctaPrimary" href="#report">詳細レポート（ワンコイン500円）を見る</a>
               <a class="btn btn-ghost" id="ctaSecondary" href="#build">制作の目安を見る</a>
             </div>
+            <p class="consult-line">この結果について聞きたいだけでも大丈夫です。<a class="consult-link" data-consult href="https://docs.google.com/forms/d/e/1FAIpQLSf6xl0FKYpo4kh6vdgp3WwlEOhUyuVWDRcifhhWG-PNjjEIUQ/viewform" target="_blank" rel="noopener">この結果について相談する（無料）</a></p>
           </div>
           <div class="res-tools no-print">
             <button class="tool" type="button" id="copyBtn">結果をコピー</button>
@@ -564,7 +568,8 @@
         </div>
       </div>
       <div class="cta-acts" style="margin-top:22px">
-        <a class="btn btn-primary" href="#diagnose">無料診断に戻る</a>
+        <a class="btn btn-primary" id="consultBtn" data-consult href="https://docs.google.com/forms/d/e/1FAIpQLSf6xl0FKYpo4kh6vdgp3WwlEOhUyuVWDRcifhhWG-PNjjEIUQ/viewform" target="_blank" rel="noopener">この結果について相談する（無料）</a>
+        <a class="btn btn-ghost" href="#diagnose">無料診断に戻る</a>
       </div>
       <p class="hint" style="margin-top:10px">制作のご依頼は、内容を確認したうえでお見積りをお出しします。金額の確定・ご契約は必ずやり取りのうえで行います。</p>
     </div>
@@ -628,7 +633,7 @@ var CONFIG = {
   brand: 'web-craft-desk',
   reportPrice: 500,
   reportUrl: 'audit-report-500-lp.html',   /* 有料レポートの販売ページ（note有料記事へ接続するLP） */
-  buildUrl: ''     /* 制作相談のフォームURL。公開時に差し込む */
+  buildUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xl0FKYpo4kh6vdgp3WwlEOhUyuVWDRcifhhWG-PNjjEIUQ/viewform'   /* 制作相談のフォームURL（Googleフォーム・回答受付中） */
 };
 
 var AUDIT = (function () {
@@ -1255,7 +1260,13 @@ var AUDIT = (function () {
       $('buyNote').textContent = '入金と診断対象URLの確認から3営業日以内に、PDFでお送りします。';
     }
     if (CONFIG.buildUrl) {
-      /* 制作相談のリンクは #build 内のボタンに差し込む想定（現在はアンカーのみ） */
+      /* 制作相談・結果についての相談リンク（data-consult）に差し込む */
+      var consultLinks = document.querySelectorAll('[data-consult]');
+      for (var c = 0; c < consultLinks.length; c++) {
+        consultLinks[c].setAttribute('href', CONFIG.buildUrl);
+        consultLinks[c].setAttribute('target', '_blank');
+        consultLinks[c].setAttribute('rel', 'noopener');
+      }
     }
   }
 
